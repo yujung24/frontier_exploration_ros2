@@ -63,9 +63,12 @@ ros2 launch frontier_exploration_ros2 frontier_explorer.launch.py \
 
 ### Method 2: Observation-Based Selection
 
-Selects frontiers based on their expected observation or information gain.
-If Observation cannot select a viewpoint, the explorer tries the MRTSP order
-with the normal costmap dispatch checks. Nav2 reports goal arrival in Observation mode.
+Evaluates free viewpoints around each frontier. Virtual LiDAR rays use the
+configured range, field of view, and angular step. Rays stop at known walls.
+The scorer counts each sampled unknown cell once to estimate observable area.
+It rewards that area relative to sensor range and penalizes approach distance
+and nearby costmap obstacles. The selected viewpoint becomes the Nav2 goal.
+If no eligible viewpoint remains, the explorer tries the MRTSP order.
 
 ```bash
 ros2 launch frontier_exploration_ros2 frontier_explorer.launch.py \
@@ -75,7 +78,12 @@ ros2 launch frontier_exploration_ros2 frontier_explorer.launch.py \
 
 ### Method 3: Travel-Time-Based Selection
 
-Selects frontiers based on estimated travel time using Strategy C.
+Strategy C ranks Nav2 paths by estimated travel time using the current robot
+heading and odometry. The model includes straight sections, curvature-limited
+turns, and in-place rotations with linear and angular acceleration limits.
+The exploration goal uses the last path segment's heading to avoid an
+arbitrary final rotation. The separate mission still uses its configured goal
+pose and the same Nav2 controller for all methods.
 
 ```bash
 ros2 launch frontier_exploration_ros2 frontier_explorer.launch.py \

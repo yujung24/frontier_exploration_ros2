@@ -21,6 +21,7 @@ limitations under the License.
 #include <deque>
 #include <cstdint>
 #include <limits>
+#include <unordered_set>
 
 namespace frontier_exploration_ros2
 {
@@ -807,7 +808,8 @@ std::optional<VisibleRevealGain> compute_visible_reveal_gain(
   double range_m,
   double fov_deg,
   double ray_step_deg,
-  const std::optional<FrontierCandidate::CellBounds> & visible_reveal_bounds)
+  const std::optional<FrontierCandidate::CellBounds> & visible_reveal_bounds,
+  bool estimate_unknown_area)
 {
   // Invalid geometry means the caller should skip this optimization and keep the fallback path.
   if (range_m < 0.1 || fov_deg < 1.0 || fov_deg > 360.0 || ray_step_deg < 0.25 || ray_step_deg > 45.0) {
@@ -821,10 +823,14 @@ std::optional<VisibleRevealGain> compute_visible_reveal_gain(
     return std::nullopt;
   }
 
-  FrontierCache frontier_cache(occupancy_map.getSizeX(), occupancy_map.getSizeY());
-  FrontierSearchContext search_context(occupancy_map, costmap, local_costmap);
-  // Dedup stamps keep multiple rays from counting the same frontier cell more than once.
-  search_context.begin_visible_frontier_scan();
+  std::optional<FrontierCache> frontier_cache;
+  std::optional<FrontierSearchContext> search_context;
+  if (!estimate_unknown_area) {
+    frontier_cache.emplace(occupancy_map.getSizeX(), occupancy_map.getSizeY());
+    search_context.emplace(occupancy_map, costmap, local_costmap);
+    search_context->begin_visible_frontier_scan();
+  }
+  std::unordered_set<std::size_t> visible_unknown_cells;
 
   const double resolution = occupancy_map.map().info.resolution;
   // March slightly sub-cell to avoid skipping thin structures due to coarse whole-cell stepping.
@@ -880,7 +886,7 @@ std::optional<VisibleRevealGain> compute_visible_reveal_gain(
       last_map_y = map_y;
 
       const int map_cost = occupancy_map.getCost(map_x, map_y);
-      if (map_cost > OCC_THRESHOLD) {
+      if (map_cost > OCC_THRESHOLD || (estimate_unknown_area && map_cost == OCC_THRESHOLD)) {
         // Occupied map cells terminate line of sight; anything behind them is ignored.
         break;
       }
@@ -889,17 +895,24 @@ std::optional<VisibleRevealGain> compute_visible_reveal_gain(
         continue;
       }
 
+      if (estimate_unknown_area) {
+        // Unknown space may be free. Keep tracing the predicted beam until a known wall.
+        visible_unknown_cells.insert(
+          static_cast<std::size_t>(map_y) * occupancy_map.getSizeX() + map_x);
+        continue;
+      }
+
       // Only the first unknown cell reached by a ray can contribute gain, and only if it
       // is a true frontier under the same map/costmap rules used by the main search.
-      FrontierPoint * point = frontier_cache.getPoint(map_x, map_y);
+      FrontierPoint * point = frontier_cache->getPoint(map_x, map_y);
       if (is_frontier_point(
           point,
           occupancy_map,
           costmap,
           local_costmap,
-          frontier_cache,
-          &search_context) &&
-        search_context.mark_visible_frontier_cell_once(map_x, map_y))
+          *frontier_cache,
+          &*search_context) &&
+        search_context->mark_visible_frontier_cell_once(map_x, map_y))
       {
         visible_reveal_cell_count += 1;
       }
@@ -912,6 +925,7 @@ std::optional<VisibleRevealGain> compute_visible_reveal_gain(
     visible_reveal_cell_count,
     // Convert deduplicated reveal cells into a map-resolution-scaled length estimate.
     static_cast<double>(visible_reveal_cell_count) * resolution,
+    static_cast<double>(visible_unknown_cells.size()) * resolution * resolution,
   };
 }
 

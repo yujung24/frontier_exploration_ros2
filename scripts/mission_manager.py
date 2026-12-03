@@ -67,13 +67,18 @@ class MissionManager(Node):
 
         self.state = self.EXPLORING
         self.started_wall = time.time()
-        self.started_ros = self.get_clock().now()
         self.start_pose = self.configured_start
         self.global_plan_start = self.configured_global_plan_start
         self.active_handle = None
         self.active_phase = "exploration"
         self.phase_started_wall = None
         self.phase_started_position = None
+        self.phase_started_ros = None
+        self.last_odom_heading = None
+        self.phase_rotation = {
+            phase: dict(cumulative_turn_rad=0.0, turning_time_sim_s=0.0, pivot_time_sim_s=0.0)
+            for phase in ("exploration", "return", "final")
+        }
         self.last_position = None
         self.total_distance = 0.0
         self.exploration_distance = 0.0
@@ -237,6 +242,27 @@ class MissionManager(Node):
                     self.final_navigation_distance += distance
         self.last_position = point
 
+        orientation = msg.pose.pose.orientation
+        yaw = math.atan2(
+            2.0 * (orientation.w * orientation.z + orientation.x * orientation.y),
+            1.0 - 2.0 * (orientation.y ** 2 + orientation.z ** 2),
+        )
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
+        previous = self.last_odom_heading
+        self.last_odom_heading = (stamp, yaw, self.active_phase)
+        rotation = self.phase_rotation.get(self.active_phase)
+        if rotation is None or previous is None or previous[2] != self.active_phase:
+            return
+        dt = stamp - previous[0]
+        if not 0.0 < dt <= 1.0:
+            return
+        delta = abs(math.remainder(yaw - previous[1], 2.0 * math.pi))
+        rotation["cumulative_turn_rad"] += delta
+        if delta / dt >= 0.10:
+            rotation["turning_time_sim_s"] += dt
+            if abs(msg.twist.twist.linear.x) < 0.02:
+                rotation["pivot_time_sim_s"] += dt
+
     def scan_callback(self, msg):
         valid = [d for d in msg.ranges if math.isfinite(d) and d > 0.02]
         if not valid:
@@ -256,6 +282,7 @@ class MissionManager(Node):
         self.result["exploration"]["coverage_90_reached"] = True
         self.result["exploration"]["exploration_reached_wall_time"] = time.time()
         self.result["exploration"]["exploration_mission_distance_m"] = self.exploration_distance
+        self.result["exploration"].update(self.phase_rotation["exploration"])
         self.active_phase = None
         self.transition_to_canceling()
 
@@ -410,6 +437,7 @@ class MissionManager(Node):
         return stamped
 
     def send_goal(self, pose, phase):
+        self.phase_started_ros = self.get_clock().now()
         goal = NavigateToPose.Goal()
         goal.pose = self.pose_stamped(pose)
         future = self.nav_client.send_goal_async(goal)
@@ -453,6 +481,8 @@ class MissionManager(Node):
         elapsed = time.time() - (self.phase_started_wall or time.time())
         section = self.result["navigation"][phase]
         section["elapsed_s"] = elapsed
+        section["elapsed_sim_s"] = (self.get_clock().now() - self.phase_started_ros).nanoseconds / 1e9
+        section.update(self.phase_rotation[phase])
 
         if status == GoalStatus.STATUS_SUCCEEDED:
             section["success"] = True

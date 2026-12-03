@@ -83,8 +83,8 @@ def _geometry_from_edges(points, edges, start_yaw, goal_yaw, clearance, linear_s
     if not edges:
         if linear_speed:
             raise InvalidMotionState('a moving start requires a path with translation')
-        turn = _angle_delta(goal_yaw, start_yaw)
-        return [_pivot(points[0], start_yaw, goal_yaw, turn, 'goal')] if turn or angular_speed else []
+        turn = _angle_delta(start_yaw if goal_yaw is None else goal_yaw, start_yaw)
+        return [_pivot(points[0], start_yaw, start_yaw + turn, turn, 'goal')] if turn or angular_speed else []
 
     headings = [math.atan2(points[end][1] - points[start][1], points[end][0] - points[start][0])
                 for start, end, _ in edges]
@@ -122,7 +122,7 @@ def _geometry_from_edges(points, edges, start_yaw, goal_yaw, clearance, linear_s
                 signed_turn_rad=turn, length_m=_blend_length(trim, turn),
                 clearance_basis='certified_blend_ball',
             )
-    terminal_turn = _angle_delta(goal_yaw, headings[-1])
+    terminal_turn = 0. if goal_yaw is None else _angle_delta(goal_yaw, headings[-1])
     if abs(terminal_turn) > COLLINEAR_EPSILON_RAD:
         bends[-1] = _pivot(points[-1], headings[-1], goal_yaw, terminal_turn, 'goal')
 
@@ -171,13 +171,15 @@ def _edges_with_endpoint(points, clearance, simplify, goal_xy, endpoint_mode):
 def _evaluate_with_edges(points, start_yaw, goal_yaw, grid, linear_speed, angular_speed, simplify,
                          *, goal_xy=None, endpoint_mode='grid_roundtrip'):
     points = _path_points(points)
-    start_yaw, goal_yaw = _yaw(start_yaw), _yaw(goal_yaw)
-    if not all(map(math.isfinite, (start_yaw, goal_yaw))):
+    start_yaw = _yaw(start_yaw)
+    goal_yaw = None if goal_yaw is None else _yaw(goal_yaw)
+    if not math.isfinite(start_yaw) or (goal_yaw is not None and not math.isfinite(goal_yaw)):
         raise InvalidTimingPath('start and goal yaws must be finite numbers')
     speed, rate = validate_motion_state(linear_speed, angular_speed)
     clearance = _Clearance(grid)
     edges, splits, cleanup = _edges_with_endpoint(points, clearance, simplify, goal_xy, endpoint_mode)
     geometry = _geometry_from_edges(points, edges, start_yaw, goal_yaw, clearance, speed, rate)
+    arrival_yaw = geometry[-1]['exit_heading_rad'] if geometry else start_yaw
     translation, pivots, block = [], [], []
     block_initial_speed = speed
     station = 0.
@@ -211,12 +213,13 @@ def _evaluate_with_edges(points, start_yaw, goal_yaw, grid, linear_speed, angula
     if not all(map(math.isfinite, (distance_time, turn_time, accel_time))):
         raise InvalidTimingPath('path timing exceeds the supported numeric range')
     return dict(
+        arrival_yaw_rad=arrival_yaw,
         time_distance_v3_s=distance_time,
         time_turn_v3_s=turn_time,
         time_accel_v3_s=accel_time,
         timing_witness_v3=dict(
             model_id=MODEL_ID, source_points_xy=[list(point) for point in points],
-            start_yaw_rad=start_yaw, goal_yaw_rad=goal_yaw,
+            start_yaw_rad=start_yaw, goal_yaw_rad=arrival_yaw if goal_yaw is None else goal_yaw,
             measured_linear_speed_m_s=float(linear_speed),
             measured_angular_speed_rad_s=float(angular_speed),
             initial_speed_m_s=speed, initial_rate_rad_s=rate, common_length_m=length,
@@ -232,6 +235,6 @@ def _evaluate_with_edges(points, start_yaw, goal_yaw, grid, linear_speed, angula
 
 def evaluate_path(points, start_yaw, goal_yaw, grid, linear_speed=0., angular_speed=0.,
                   *, goal_xy=None, endpoint_mode='grid_roundtrip'):
-    """Return the three timing estimates and their shared source-indexed witness."""
+    """Estimate travel time. A None goal yaw allows arrival along the last edge."""
     return _evaluate_with_edges(points, start_yaw, goal_yaw, grid, linear_speed, angular_speed,
                                 _simplified_edges, goal_xy=goal_xy, endpoint_mode=endpoint_mode)

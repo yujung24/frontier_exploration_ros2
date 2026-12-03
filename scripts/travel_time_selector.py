@@ -55,6 +55,7 @@ class TravelTimeSelector(Node):
         if strategy not in TIME_COST:
             raise ValueError("time_strategy must be A, B or C")
         self.cost_key = TIME_COST[strategy]
+        self.allow_unknown = self.declare_parameter("timing_allow_unknown", False).value
         self.planner_id = self.declare_parameter("planner_id", "GridBased").value
         self.min_goal_distance = float(self.declare_parameter("frontier_selection_min_distance", 0.5).value)
 
@@ -88,6 +89,7 @@ class TravelTimeSelector(Node):
             height=info.height,
             resolution=info.resolution,
             data=tuple(msg.data),
+            allow_unknown=self.allow_unknown,
             origin_x=info.origin.position.x,
             origin_y=info.origin.position.y,
             origin_yaw=yaw_of(info.origin.orientation),
@@ -125,13 +127,14 @@ class TravelTimeSelector(Node):
             return None, str(exc)
         return SimpleNamespace(xy=(x, y), yaw=yaw, v=v.x, w=w.z), None
 
-    def goal_pose(self, x, y):
+    def goal_pose(self, x, y, yaw):
         pose = PoseStamped()
         pose.header.frame_id = "map"
         pose.header.stamp = self.get_clock().now().to_msg()
         pose.pose.position.x = x
         pose.pose.position.y = y
-        pose.pose.orientation.w = 1.0
+        pose.pose.orientation.z = math.sin(yaw / 2.0)
+        pose.pose.orientation.w = math.cos(yaw / 2.0)
         return pose
 
     def frontiers_callback(self, msg):
@@ -187,6 +190,8 @@ class TravelTimeSelector(Node):
             point=None,
             best_point=None,
             best_cost=math.inf,
+            best_yaw=None,
+            best_turn=0.0,
         )
         self.request_path()
 
@@ -209,7 +214,9 @@ class TravelTimeSelector(Node):
         request.start.pose.position.y = batch.motion.xy[1]
         request.start.pose.orientation.w = math.cos(batch.motion.yaw / 2.0)
         request.start.pose.orientation.z = math.sin(batch.motion.yaw / 2.0)
-        request.goal = self.goal_pose(*point)
+        request.goal = self.goal_pose(*point, math.atan2(
+            point[1] - batch.motion.xy[1], point[0] - batch.motion.xy[0]
+        ))
         request.use_start = True
         request.planner_id = self.planner_id
         batch.request_deadline = min(batch.deadline, now + 1.0)
@@ -254,19 +261,23 @@ class TravelTimeSelector(Node):
             speed, _ = validate_motion_state(batch.motion.v, batch.motion.w)
             if connector["clearance_basis"] == "bounded_planner_start_proxy" and speed > 0.0:
                 return
-            cost = evaluate_path(
+            timing = evaluate_path(
                 points,
                 batch.motion.yaw,
-                0.0,
+                None,
                 batch.grid,
                 batch.motion.v,
                 batch.motion.w,
                 goal_xy=batch.point,
-            )[self.cost_key]
+            )
+            cost = timing[self.cost_key]
         except (InvalidMotionState, InvalidTimingPath):
             return
         if math.isfinite(cost) and cost < batch.best_cost:
             batch.best_point, batch.best_cost = batch.point, cost
+            batch.best_yaw = timing["arrival_yaw_rad"]
+            geometry = timing["timing_witness_v3"]["geometry"]
+            batch.best_turn = sum(abs(part.get("signed_turn_rad", 0.0)) for part in geometry)
 
     def finish_batch(self):
         batch = self.batch
@@ -275,10 +286,11 @@ class TravelTimeSelector(Node):
         if self.stopping or batch.best_point is None:
             return
         goal = NavigateToPose.Goal()
-        goal.pose = self.goal_pose(*batch.best_point)
+        goal.pose = self.goal_pose(*batch.best_point, batch.best_yaw)
         self.get_logger().info(
             f"Travel-time selected goal: ({batch.best_point[0]:.2f}, {batch.best_point[1]:.2f}), "
-            f"estimated_cost={batch.best_cost:.2f}s"
+            f"estimated_cost={batch.best_cost:.2f}s, estimated_turn_rad={batch.best_turn:.2f}, "
+            f"arrival_yaw_rad={batch.best_yaw:.2f}"
         )
         self.current_goal_active = True
         future = self.nav_client.send_goal_async(goal)

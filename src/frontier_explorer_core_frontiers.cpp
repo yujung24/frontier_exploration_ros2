@@ -396,7 +396,12 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
   const geometry_msgs::msg::Pose & current_pose) const
 {
   if (params.selection_mode == "observation" && map.has_value()) {
-    double best_cost = std::numeric_limits<double>::infinity();
+    double best_score = -std::numeric_limits<double>::infinity();
+    double best_area_m2 = 0.0;
+    const double range_m = params.observation_sensor_range_m;
+    const auto & observation_costmap = costmap ? *costmap : *map;
+    const bool check_suppression = frontier_suppression_ &&
+      suppression_runtime_active(callbacks.now_ns());
     std::optional<FrontierLike> best_frontier;
     const int viewpoint_count = static_cast<int>(std::clamp(params.observation_viewpoint_count, 1.0, 32.0));
 
@@ -435,7 +440,9 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
         }
 
         candidate.goal_point = viewpoint;
-        if (params.goal_skip_on_blocked_goal && frontier_cost_status(candidate).has_value()) {
+        if ((check_suppression && frontier_suppression_->is_suppressed(candidate)) ||
+          frontier_cost_status(candidate).has_value())
+        {
           continue;
         }
 
@@ -448,12 +455,13 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
         const auto gain = compute_visible_reveal_gain(
           sensor_pose,
           *map,
-          costmap.value_or(*map),
+          observation_costmap,
           local_costmap,
-          params.observation_sensor_range_m,
+          range_m,
           params.observation_lidar_fov_deg,
           params.observation_lidar_ray_step_deg,
-          frontier.visible_reveal_bounds);
+          std::nullopt,
+          true);
         if (!gain.has_value()) {
           continue;
         }
@@ -462,8 +470,11 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
         if (costmap.has_value()) {
           int samples = 0;
           int blocked = 0;
+          double cost_sum = 0.0;
           const int radius_cells = std::max(
-            1, static_cast<int>(std::ceil(0.20 / costmap->map().info.resolution)));
+            1, static_cast<int>(std::ceil(
+              std::max(0.20, params.observation_viewpoint_radius_m) /
+              costmap->map().info.resolution)));
           if (costmap->worldToMapNoThrow(viewpoint.first, viewpoint.second, mx, my)) {
             for (int dy = -radius_cells; dy <= radius_cells; ++dy) {
               for (int dx = -radius_cells; dx <= radius_cells; ++dx) {
@@ -472,32 +483,42 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
                 if (cx < 0 || cy < 0 || cx >= costmap->getSizeX() || cy >= costmap->getSizeY()) {
                   continue;
                 }
+                const int cell_cost = costmap->getCost(cx, cy);
+                if (cell_cost < 0) {
+                  continue;
+                }
                 ++samples;
-                if (costmap->getCost(cx, cy) >= params.occ_threshold) {
+                cost_sum += static_cast<double>(cell_cost) / 100.0;
+                if (cell_cost >= params.occ_threshold) {
                   ++blocked;
                 }
               }
             }
           }
           if (samples > 0) {
-            obstacle_penalty = static_cast<double>(blocked) / static_cast<double>(samples);
+            obstacle_penalty = (0.7 * blocked + 0.3 * cost_sum) / samples;
           }
         }
 
-        const double gain_metric = static_cast<double>(gain->visible_reveal_cell_count);
-        const double cost =
-          params.observation_distance_weight * distance
-          - params.observation_gain_weight * gain_metric
-          + params.observation_obstacle_weight * obstacle_penalty;
-
-        if (cost < best_cost) {
-          best_cost = cost;
+        const double effort = params.observation_distance_weight * distance / range_m +
+          params.observation_obstacle_weight * obstacle_penalty;
+        const double weighted_gain =
+          params.observation_gain_weight * gain->visible_unknown_area_m2 / (range_m * range_m);
+        const double score = weighted_gain - effort;
+        if (score > best_score) {
+          best_score = score;
+          best_area_m2 = gain->visible_unknown_area_m2;
           best_frontier = candidate;
         }
       }
     }
 
     if (best_frontier.has_value()) {
+      const auto [x, y] = frontier_position(*best_frontier);
+      callbacks.log_debug(
+        "Observation viewpoint (" + std::to_string(x) + ", " + std::to_string(y) +
+        "), predicted_unknown_area_m2=" + std::to_string(best_area_m2) +
+        ", score=" + std::to_string(best_score));
       return {best_frontier, "observation"};
     }
   }

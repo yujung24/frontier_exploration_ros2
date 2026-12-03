@@ -44,6 +44,8 @@ struct VisibleRevealGain
   int visible_reveal_cell_count{0};
   // Convenience metric used directly by the preemption threshold.
   double visible_reveal_length_m{0.0};
+  // Ray-sampled unknown area used by the observation selector.
+  double visible_unknown_area_m2{0.0};
 };
 
 struct FrontierSearchOptions
@@ -217,6 +219,7 @@ std::optional<VisibleRevealGain> compute_visible_reveal_gain(
   double range_m,
   double fov_deg,
   double ray_step_deg,
-  const std::optional<FrontierCandidate::CellBounds> & visible_reveal_bounds = std::nullopt);
+  const std::optional<FrontierCandidate::CellBounds> & visible_reveal_bounds = std::nullopt,
+  bool estimate_unknown_area = false);
 
 }  // namespace frontier_exploration_ros2

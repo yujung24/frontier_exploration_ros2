@@ -295,6 +295,20 @@ TEST(FrontierSearchTests, VisibleRevealGainStopsAtOccupiedWall)
   EXPECT_DOUBLE_EQ(visible_gain->visible_reveal_length_m, 0.0);
 }
 
+TEST(FrontierSearchTests, ObservationAreaCountsUnknownCellsUntilKnownWall)
+{
+  auto map_msg = build_grid(12, 12, 0);
+  set_cells(map_msg, {{4, 6}, {5, 6}, {7, 6}}, -1);
+  set_cells(map_msg, {{6, 6}}, 100);
+  const OccupancyGrid2d map(map_msg);
+
+  const auto gain = compute_visible_reveal_gain(
+    make_pose(3.5, 6.5, 0.0), map, map, std::nullopt, 6.0, 1.0, 1.0, std::nullopt, true);
+
+  ASSERT_TRUE(gain.has_value());
+  EXPECT_DOUBLE_EQ(gain->visible_unknown_area_m2, 2.0);
+}
+
 TEST(FrontierSearchTests, VisibleRevealGainRespectsYawAndFov)
 {
   auto map_msg = build_grid(12, 12, -1);

@@ -278,3 +278,9 @@ frontier_explorer:
     safety_distance_weight: 1.0
     safety_clearance_weight: 2.0
 
+
+travel_time_selector:
+  ros__parameters:
+    # Allow unknown cells only in the timing geometry when explicitly enabled.
+    # Keep false for the standard Nav2 launch, which plans in known space.
+    timing_allow_unknown: false

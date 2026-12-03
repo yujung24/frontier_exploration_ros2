@@ -26,6 +26,10 @@ def summarize(folder):
     reached = coverage.get("reason") == "target_reached"
     finished = (folder / "finished").read_text().strip()
     navigation = mission.get("navigation", {})
+    exploration = mission.get("exploration", {})
+    area = coverage.get("net_observed_free_area_m2")
+    seconds = coverage.get("elapsed_since_first_map_sim_s")
+    distance = exploration.get("exploration_mission_distance_m")
     return {
         "run": folder.name,
         "final_coverage_pct": round(100 * final, 4) if final is not None else "",
@@ -41,6 +45,14 @@ def summarize(folder):
         "exploration_distance_m": mission.get("exploration", {}).get(
             "exploration_mission_distance_m", ""
         ),
+        "net_observed_free_area_m2": area,
+        "observed_free_area_per_sim_s_m2": area / seconds if area is not None and seconds else None,
+        "observed_free_area_per_meter_m2": area / distance if area is not None and distance else None,
+        "exploration_turn_rad": exploration.get("cumulative_turn_rad"),
+        "exploration_turning_sim_s": exploration.get("turning_time_sim_s"),
+        "exploration_pivot_sim_s": exploration.get("pivot_time_sim_s"),
+        "final_navigation_sim_s": navigation.get("final", {}).get("elapsed_sim_s"),
+        "final_navigation_turn_rad": navigation.get("final", {}).get("cumulative_turn_rad"),
         "global_path_m": navigation.get("global_plan", {}).get("path_length_m", ""),
         "final_navigation": navigation.get("final", {}).get("success", ""),
     }

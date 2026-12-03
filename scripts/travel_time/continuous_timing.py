@@ -200,7 +200,7 @@ class _Clearance:
             for row in range(math.floor((min(y1, y2) - radius) / resolution),
                              math.floor((max(y1, y2) + radius) / resolution) + 1):
                 value = grid.data[row * grid.width + col]
-                if 0 <= value < 50:
+                if value < 50 and (value >= 0 or getattr(grid, "allow_unknown", False)):
                     continue
                 if _segment_square_distance_sq(
                         a, b, unit, length, xmin, row * resolution,

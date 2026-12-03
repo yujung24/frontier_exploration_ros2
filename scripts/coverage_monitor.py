@@ -174,6 +174,7 @@ class CoverageMonitor(Node):
         self.stop_client = self.create_client(ControlExploration, args.service_name)
 
         self.started_ros_seconds = None
+        self.initial_explored_cells = 0
         if args.series_output:
             self.series_path = Path(args.series_output).expanduser().resolve()
             self.series_path.parent.mkdir(parents=True, exist_ok=True)
@@ -222,6 +223,7 @@ class CoverageMonitor(Node):
         now = self.get_clock().now().nanoseconds / 1e9
         if self.started_ros_seconds is None:
             self.started_ros_seconds = now
+            self.initial_explored_cells = int(explored_cells)
         if self.args.series_output:
             with self.series_path.open("a", newline="", encoding="utf-8") as stream:
                 csv.writer(stream).writerow(
@@ -286,6 +288,13 @@ class CoverageMonitor(Node):
             "coverage": self.latest_coverage,
             "explored_cells": self.latest_explored,
             "total_cells": self.total_cells,
+            "initial_explored_cells": self.initial_explored_cells,
+            "net_observed_free_area_m2": (
+                self.latest_explored - self.initial_explored_cells
+            ) * self.ref_resolution ** 2,
+            "elapsed_since_first_map_sim_s": (
+                ros_time - self.started_ros_seconds if self.started_ros_seconds is not None else None
+            ),
             "first_reached_at_ros_seconds": ros_time,
             "wall_time": wall_time,
         }
