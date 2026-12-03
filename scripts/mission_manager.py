@@ -88,6 +88,8 @@ class MissionManager(Node):
         self.minimum_obstacle_distance = float("inf")
         self.stop_future = None
         self.stop_deadline = None
+        self.plan_pending = False
+        self.next_plan_at = 0.0
 
         self.result = {
             "state": self.state,
@@ -273,16 +275,22 @@ class MissionManager(Node):
             self.collision_count += 1
 
     def coverage_reached(self, _msg):
-        if self.state != self.EXPLORING:
+        exploration = self.result["exploration"]
+        if self.state != self.EXPLORING or exploration["coverage_90_reached"]:
             return
-        if self.start_pose is None:
-            self.fail("Start pose was unavailable when coverage 90% was reached")
-            return
+        exploration.update({
+            "coverage_90_reached": True,
+            "exploration_reached_wall_time": time.time(),
+            "exploration_mission_distance_m": self.exploration_distance,
+            **self.phase_rotation["exploration"],
+        })
+        self.result["navigation"]["route_check"] = {"attempts": []}
+        self.get_logger().info("Coverage reached; checking the final route before stopping exploration")
+        self.request_final_plan(preflight=True)
+
+    def finish_exploration(self):
         self.state = self.EXPLORATION_COMPLETE
-        self.result["exploration"]["coverage_90_reached"] = True
-        self.result["exploration"]["exploration_reached_wall_time"] = time.time()
-        self.result["exploration"]["exploration_mission_distance_m"] = self.exploration_distance
-        self.result["exploration"].update(self.phase_rotation["exploration"])
+        self.result["exploration"]["exploration_distance_at_stop_m"] = self.exploration_distance
         self.active_phase = None
         self.transition_to_canceling()
 
@@ -369,30 +377,93 @@ class MissionManager(Node):
             "planner_id": self.planner_id,
             "start": self.global_plan_start or self.start_pose,
             "goal": self.final_pose,
+            "start_source": "robot_pose_after_return",
+            "attempts": [],
         }
-        if not self.planner.wait_for_server(timeout_sec=2.0):
-            self.fail("ComputePathToPose action server is unavailable")
+        self.next_plan_at = 0.0
+        self.request_final_plan(preflight=False)
+
+    def request_final_plan(self, preflight):
+        if self.plan_pending or time.monotonic() < self.next_plan_at:
+            return
+        start = self.global_plan_start or self.start_pose
+        if start is None or not self.planner.server_is_ready():
             return
         request = ComputePathToPose.Goal()
-        request.start = self.pose_stamped(self.global_plan_start or self.start_pose)
+        if preflight:
+            request.start = self.pose_stamped(start)
+        request.use_start = preflight
         request.goal = self.pose_stamped(self.final_pose)
-        request.use_start = True
         request.planner_id = self.planner_id
+        self.plan_pending = True
         self.plan_requested_at = time.monotonic()
-        self.get_logger().info(f"Planning global path with {self.planner_id}")
         self.planner.send_goal_async(request).add_done_callback(
-            lambda future: self.goal_response(future, "plan")
+            lambda future: self.plan_response(future, preflight)
         )
 
-    def global_plan_result(self, wrapped):
-        plan = self.result["navigation"]["global_plan"]
-        plan["request_elapsed_wall_s"] = time.monotonic() - self.plan_requested_at
-        plan["status"] = wrapped.status
-        path = wrapped.result.path
-        if wrapped.status != GoalStatus.STATUS_SUCCEEDED or not path.poses:
-            plan["success"] = False
-            self.fail(f"Global planning returned no usable path (status={wrapped.status})")
+    def plan_response(self, future, preflight):
+        expected_state = self.EXPLORING if preflight else self.PLANNING_GLOBAL_PATH
+        try:
+            handle = future.result()
+        except Exception as exc:
+            self.finish_plan_attempt(preflight, error=str(exc))
             return
+        if self.state != expected_state:
+            if handle.accepted:
+                handle.cancel_goal_async()
+            return
+        if not handle.accepted:
+            self.finish_plan_attempt(preflight, error="goal rejected")
+            return
+        if not preflight:
+            self.active_handle = handle
+        handle.get_result_async().add_done_callback(
+            lambda result: self.plan_result(result, preflight)
+        )
+
+    def plan_result(self, future, preflight):
+        try:
+            wrapped = future.result()
+        except Exception as exc:
+            self.finish_plan_attempt(preflight, error=str(exc))
+            return
+        self.finish_plan_attempt(preflight, wrapped=wrapped)
+
+    def finish_plan_attempt(self, preflight, wrapped=None, error=None):
+        self.plan_pending = False
+        expected_state = self.EXPLORING if preflight else self.PLANNING_GLOBAL_PATH
+        if self.state != expected_state:
+            return
+        if not preflight:
+            self.active_handle = None
+        plan = self.result["navigation"]["route_check" if preflight else "global_plan"]
+        attempt = {
+            "status": wrapped.status if wrapped is not None else None,
+            "request_elapsed_wall_s": time.monotonic() - self.plan_requested_at,
+        }
+        if error is not None:
+            attempt["error"] = error
+        plan["attempts"].append(attempt)
+        usable = (
+            wrapped is not None
+            and wrapped.status == GoalStatus.STATUS_SUCCEEDED
+            and bool(wrapped.result.path.poses)
+        )
+        plan.update(attempt, success=usable)
+        if not usable:
+            if not preflight and len(plan["attempts"]) >= 3:
+                self.fail("Global planning found no usable path after 3 attempts from the returned pose")
+                return
+            self.next_plan_at = time.monotonic() + (4.0 if preflight else 2.0)
+            if preflight:
+                self.get_logger().warn("Final route unavailable; continuing frontier exploration")
+            else:
+                self.get_logger().warn("Global plan unavailable after return; retrying")
+            return
+        if preflight:
+            self.finish_exploration()
+            return
+        path = wrapped.result.path
         positions = [pose.pose.position for pose in path.poses]
         length = sum(
             math.hypot(second.x - first.x, second.y - first.y)
@@ -403,6 +474,7 @@ class MissionManager(Node):
             "success": True,
             "path_length_m": length,
             "pose_count": len(path.poses),
+            "actual_start_xy": [positions[0].x, positions[0].y],
             "planning_time_s": duration.sec + duration.nanosec / 1e9,
             "path_xy": [[point.x, point.y] for point in positions],
         })
@@ -474,9 +546,6 @@ class MissionManager(Node):
             return
 
         self.active_handle = None
-        if phase == "plan":
-            self.global_plan_result(wrapped)
-            return
 
         elapsed = time.time() - (self.phase_started_wall or time.time())
         section = self.result["navigation"][phase]
@@ -525,6 +594,10 @@ class MissionManager(Node):
         self.trajectory_pub.publish(self.actual_path)
 
     def timeout_callback(self):
+        if self.state == self.EXPLORING and self.result["exploration"]["coverage_90_reached"]:
+            self.request_final_plan(preflight=True)
+        elif self.state == self.PLANNING_GLOBAL_PATH:
+            self.request_final_plan(preflight=False)
         if self.state == self.CANCELING_FRONTIER_GOAL:
             if time.monotonic() >= self.stop_deadline:
                 self.fail("Timed out waiting for exploration goals to become idle")

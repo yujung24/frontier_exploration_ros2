@@ -126,7 +126,7 @@ Use a different output filename for each method to keep the evaluation results s
 
 ## 4. Optional Return-and-Final-Goal Mission
 
-Enable the Mission Manager to stop exploration at 90% coverage, move to the mission start, and ask Nav2 to compute a global path to the final goal. Once planning succeeds, it sends one navigation goal for the final destination. Nav2 may replan during navigation.
+At 90% coverage, the Mission Manager asks Nav2 whether the configured route from the mission start to the final goal is available. It keeps frontier exploration active while that route is unavailable. After returning to the mission start, it computes the global path from the robot's actual pose and retries a failed plan up to two times. Once planning succeeds, it sends the configured final goal. Nav2 may replan during navigation.
 
 Set the route in `config/mission.yaml` or pass another file with `mission_config:=...`. Coordinates use the `map` frame and yaw is in radians. Omit `start` to use the captured exploration start. Existing entries with `position` and `orientation` still specify a final goal.
 
