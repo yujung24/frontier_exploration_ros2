@@ -395,111 +395,124 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
   const FrontierSequence & frontiers,
   const geometry_msgs::msg::Pose & current_pose) const
 {
-  if (params.selection_mode == "observation" && map.has_value()) {
-    double best_cost = std::numeric_limits<double>::infinity();
-    std::optional<FrontierLike> best_frontier;
-    const int viewpoint_count = static_cast<int>(std::clamp(params.observation_viewpoint_count, 1.0, 32.0));
+    if (params.selection_mode == "observation" && map.has_value()) {
+  double best_cost = std::numeric_limits<double>::infinity();
+  std::optional<FrontierLike> best_frontier;
+  const int viewpoint_count = static_cast<int>(
+      std::clamp(params.observation_viewpoint_count, 1.0, 32.0));
+  const double sensor_range_m = std::max(0.1, params.observation_sensor_range_m);
 
-    for (const auto & frontier : frontiers) {
-      const auto [frontier_x, frontier_y] = frontier_reference_point(frontier);
-      const auto [base_x, base_y] = frontier_position(frontier);
-      std::vector<std::pair<double, double>> viewpoints;
-      viewpoints.reserve(viewpoint_count + 1);
-      viewpoints.push_back({base_x, base_y});
-      for (int i = 0; i < viewpoint_count; ++i) {
-        const double angle = 2.0 * detail::kPi * static_cast<double>(i) /
-          static_cast<double>(viewpoint_count);
-        viewpoints.push_back({
-          base_x + std::cos(angle) * params.observation_viewpoint_radius_m,
-          base_y + std::sin(angle) * params.observation_viewpoint_radius_m,
-        });
+  for (const auto & frontier : frontiers) {
+    const auto [frontier_x, frontier_y] = frontier_reference_point(frontier);
+    const auto [base_x, base_y] = frontier_position(frontier);
+    std::vector<std::pair<double, double>> viewpoints;
+    viewpoints.reserve(viewpoint_count + 1);
+    viewpoints.push_back({base_x, base_y});
+    for (int i = 0; i < viewpoint_count; ++i) {
+      const double angle =
+          2.0 * detail::kPi * static_cast<double>(i) / static_cast<double>(viewpoint_count);
+      viewpoints.push_back({
+        base_x + std::cos(angle) * params.observation_viewpoint_radius_m,
+        base_y + std::sin(angle) * params.observation_viewpoint_radius_m,
+      });
+    }
+
+    FrontierLike candidate = frontier;
+    for (const auto & viewpoint : viewpoints) {
+      const double distance = std::hypot(
+        viewpoint.first - current_pose.position.x,
+        viewpoint.second - current_pose.position.y);
+      if (distance < params.frontier_selection_min_distance) {
+        continue;
       }
 
-      FrontierLike candidate = frontier;
-      for (const auto & viewpoint : viewpoints) {
-        const double distance = std::hypot(
-          viewpoint.first - current_pose.position.x,
-          viewpoint.second - current_pose.position.y);
-        if (distance < params.frontier_selection_min_distance) {
-          continue;
-        }
+      int mx = 0;
+      int my = 0;
+      if (!map->worldToMapNoThrow(viewpoint.first, viewpoint.second, mx, my)) {
+        continue;
+      }
+      if (map->getCost(mx, my) >= params.occ_threshold) {
+        continue;
+      }
 
-        int mx = 0;
-        int my = 0;
-        if (!map->worldToMapNoThrow(viewpoint.first, viewpoint.second, mx, my)) {
-          continue;
-        }
-        if (map->getCost(mx, my) >= params.occ_threshold) {
-          continue;
-        }
+      candidate.goal_point = viewpoint;
+      if (params.goal_skip_on_blocked_goal && frontier_cost_status(candidate).has_value()) {
+        continue;
+      }
 
-        candidate.goal_point = viewpoint;
-        if (params.goal_skip_on_blocked_goal && frontier_cost_status(candidate).has_value()) {
-          continue;
-        }
+      geometry_msgs::msg::Pose sensor_pose;
+      sensor_pose.position.x = viewpoint.first;
+      sensor_pose.position.y = viewpoint.second;
+      const double heading = std::atan2(frontier_y - viewpoint.second, frontier_x - viewpoint.first);
+      sensor_pose.orientation = detail::quaternion_from_yaw(heading);
 
-        geometry_msgs::msg::Pose sensor_pose;
-        sensor_pose.position.x = viewpoint.first;
-        sensor_pose.position.y = viewpoint.second;
-        const double heading = std::atan2(frontier_y - viewpoint.second, frontier_x - viewpoint.first);
-        sensor_pose.orientation = detail::quaternion_from_yaw(heading);
+      const auto gain = compute_visible_reveal_gain(
+        sensor_pose,
+        *map,
+        costmap.value_or(*map),
+        local_costmap,
+        params.observation_sensor_range_m,
+        params.observation_lidar_fov_deg,
+        params.observation_lidar_ray_step_deg,
+        frontier.visible_reveal_bounds);
+      if (!gain.has_value()) {
+        continue;
+      }
 
-        const auto gain = compute_visible_reveal_gain(
-          sensor_pose,
-          *map,
-          costmap.value_or(*map),
-          local_costmap,
-          params.observation_sensor_range_m,
-          params.observation_lidar_fov_deg,
-          params.observation_lidar_ray_step_deg,
-          frontier.visible_reveal_bounds);
-        if (!gain.has_value()) {
-          continue;
-        }
-
-        double obstacle_penalty = 0.0;
-        if (costmap.has_value()) {
-          int samples = 0;
-          int blocked = 0;
-          const int radius_cells = std::max(
-            1, static_cast<int>(std::ceil(0.20 / costmap->map().info.resolution)));
-          if (costmap->worldToMapNoThrow(viewpoint.first, viewpoint.second, mx, my)) {
-            for (int dy = -radius_cells; dy <= radius_cells; ++dy) {
-              for (int dx = -radius_cells; dx <= radius_cells; ++dx) {
-                const int cx = mx + dx;
-                const int cy = my + dy;
-                if (cx < 0 || cy < 0 || cx >= costmap->getSizeX() || cy >= costmap->getSizeY()) {
-                  continue;
-                }
-                ++samples;
-                if (costmap->getCost(cx, cy) >= params.occ_threshold) {
-                  ++blocked;
-                }
+      double obstacle_penalty = 0.0;
+      if (costmap.has_value()) {
+        int samples = 0;
+        int blocked = 0;
+        double cost_sum = 0.0;
+        const double check_radius_m = std::max(0.20, params.observation_viewpoint_radius_m);
+        const int radius_cells = std::max(
+          1, static_cast<int>(std::ceil(check_radius_m / costmap->map().info.resolution)));
+        int cmx = 0;
+        int cmy = 0;
+        if (costmap->worldToMapNoThrow(viewpoint.first, viewpoint.second, cmx, cmy)) {
+          for (int dy = -radius_cells; dy <= radius_cells; ++dy) {
+            for (int dx = -radius_cells; dx <= radius_cells; ++dx) {
+              const int cx = cmx + dx;
+              const int cy = cmy + dy;
+              if (cx < 0 || cy < 0 || cx >= costmap->getSizeX() || cy >= costmap->getSizeY()) {
+                continue;
+              }
+              const unsigned char cell_cost = costmap->getCost(cx, cy);
+              ++samples;
+              cost_sum += static_cast<double>(cell_cost) / 100.0;
+              if (cell_cost >= params.occ_threshold) {
+                ++blocked;
               }
             }
           }
-          if (samples > 0) {
-            obstacle_penalty = static_cast<double>(blocked) / static_cast<double>(samples);
-          }
         }
-
-        const double gain_metric = static_cast<double>(gain->visible_reveal_cell_count);
-        const double cost =
-          params.observation_distance_weight * distance
-          - params.observation_gain_weight * gain_metric
-          + params.observation_obstacle_weight * obstacle_penalty;
-
-        if (cost < best_cost) {
-          best_cost = cost;
-          best_frontier = candidate;
+        if (samples > 0) {
+          const double blocked_ratio =
+            static_cast<double>(blocked) / static_cast<double>(samples);
+          const double mean_cost_norm =
+            std::clamp(cost_sum / static_cast<double>(samples), 0.0, 1.0);
+          obstacle_penalty = 0.7 * blocked_ratio + 0.3 * mean_cost_norm;
         }
       }
-    }
 
-    if (best_frontier.has_value()) {
-      return {best_frontier, "observation"};
+      const double gain_metric =
+        std::clamp(gain->visible_reveal_length_m / sensor_range_m, 0.0, 2.0);
+      const double cost =
+        params.observation_distance_weight * distance
+        - params.observation_gain_weight * gain_metric
+        + params.observation_obstacle_weight * obstacle_penalty;
+
+      if (cost < best_cost) {
+        best_cost = cost;
+        best_frontier = candidate;
+      }
     }
   }
+
+  if (best_frontier.has_value()) {
+    return {best_frontier, "observation"};
+  }
+}
 
   if (params.selection_mode == "travel_time") {
     return {std::nullopt, "travel_time"};
