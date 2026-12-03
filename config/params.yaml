@@ -108,7 +108,7 @@ frontier_explorer:
 
     # Enable temporary suppression for frontiers that repeatedly fail or stall.
     # Use if you are having issues with SLAM or Nav2.
-    frontier_suppression_enabled: false
+    frontier_suppression_enabled: true
 
     # Behavior when frontiers exist but all of them are temporarily suppressed: stay or return_to_start.
     # Requires `frontier_suppression_enabled: true`
@@ -256,7 +256,7 @@ frontier_explorer:
     frontier_suppression_max_regions: 64
 
     # Frontier selection policy: "mrtsp", "observation", "travel_time", or "safety".
-    selection_mode: mrtsp
+    selection_mode: "observation"
 
     # Observation-gain mode: sensor model and candidate observation viewpoints.
     observation_sensor_range_m: 2.5
