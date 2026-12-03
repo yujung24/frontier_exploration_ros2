@@ -123,6 +123,7 @@ public:
 
   // Drop expired attempt and region entries using the shared suppression TTL.
   void prune_expired(int64_t now_ns);
+  bool is_suppressed(const FrontierLike & frontier) const;
   // Remove frontier candidates whose selected goal points fall inside a suppressed square region.
   FrontierSequence filter_frontiers(const FrontierSequence & frontiers) const;
   // Record one failed attempt and promote it into a suppression region once the threshold is reached.
@@ -130,6 +131,8 @@ public:
     const FrontierLike & frontier,
     int64_t now_ns,
     const std::function<void(const std::string &)> & log_warn = {});
+  // Temporarily avoid revisiting a frontier that was reached but remains in the map.
+  void record_successful_visit(const FrontierLike & frontier, int64_t now_ns);
 
   // Begin tracking a frontier goal for no-progress timeout evaluation.
   void start_goal_progress_tracking(int dispatch_id, int64_t now_ns);

@@ -16,11 +16,14 @@ namespace
 constexpr int DX[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
 constexpr int DY[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
 constexpr double DIAGONAL = 1.4142135623730951;
+// Nav2 publishes inscribed cells as 99 and lethal obstacles as 100.
+constexpr int NAV2_INSCRIBED_COST = 99;
+constexpr int NAV2_LETHAL_COST = 100;
 
 bool cell_blocked(const OccupancyGrid2d & grid, int mx, int my, int occ_threshold)
 {
   const int cost = grid.getCost(mx, my);
-  return cost < 0 || cost >= occ_threshold;
+  return cost < 0 || cost >= NAV2_INSCRIBED_COST || cost >= occ_threshold;
 }
 
 std::vector<double> obstacle_clearance_map(const OccupancyGrid2d & grid)
@@ -86,7 +89,8 @@ SafetyPathScore compute_safety_path_score(
   double preferred_clearance_m,
   double distance_weight,
   double clearance_weight,
-  int occ_threshold)
+  int occ_threshold,
+  bool allow_inscribed_start)
 {
   const int width = costmap.getSizeX();
   const int height = costmap.getSizeY();
@@ -104,8 +108,10 @@ SafetyPathScore compute_safety_path_score(
 
   // Nav2 costmaps already include inflation. Apply the robot radius to lethal
   // obstacle cells, while still respecting the configured traversal threshold.
+  const int start_cost = costmap.getCost(start_x, start_y);
   if (
-    cell_blocked(costmap, start_x, start_y, occ_threshold) ||
+    start_cost < 0 || start_cost >= NAV2_LETHAL_COST ||
+    (start_cost >= NAV2_INSCRIBED_COST && !allow_inscribed_start) ||
     cell_blocked(costmap, goal_x, goal_y, occ_threshold))
   {
     return {};
@@ -141,11 +147,25 @@ SafetyPathScore compute_safety_path_score(
 
     const int mx = static_cast<int>(index % static_cast<std::size_t>(width));
     const int my = static_cast<int>(index / static_cast<std::size_t>(width));
+    const int current_cell_cost = costmap.getCost(mx, my);
     for (int direction = 0; direction < 8; ++direction) {
       const int nx = mx + DX[direction];
       const int ny = my + DY[direction];
-      if (nx < 0 || ny < 0 || nx >= width || ny >= height ||
-        cell_blocked(costmap, nx, ny, occ_threshold))
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) {
+        continue;
+      }
+
+      const std::size_t neighbor = static_cast<std::size_t>(ny) * static_cast<std::size_t>(width)
+        + static_cast<std::size_t>(nx);
+      const int next_cell_cost = costmap.getCost(nx, ny);
+      const bool moves_away = clearance[neighbor] > clearance[index];
+      // A robot already in inflation may exit along decreasing cost and increasing clearance.
+      // Once back below the traversal threshold, the search cannot reenter the inflated region.
+      const bool leaving_inflation =
+        current_cell_cost >= occ_threshold && moves_away && next_cell_cost <= current_cell_cost;
+      if (
+        next_cell_cost < 0 || next_cell_cost >= NAV2_INSCRIBED_COST ||
+        (next_cell_cost >= occ_threshold && !leaving_inflation))
       {
         continue;
       }
@@ -158,11 +178,11 @@ SafetyPathScore compute_safety_path_score(
         }
       }
 
-      const std::size_t neighbor = static_cast<std::size_t>(ny) * static_cast<std::size_t>(width)
-        + static_cast<std::size_t>(nx);
       // A goal can finish inside the configured margin due to Nav2's goal tolerance.
       // Allow an exit from that margin only while clearance strictly improves.
-      if (clearance[neighbor] < robot_radius_m && clearance[neighbor] <= clearance[index]) {
+      if ((current_cell_cost >= occ_threshold || clearance[neighbor] < robot_radius_m) &&
+        !moves_away)
+      {
         continue;
       }
 

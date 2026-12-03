@@ -429,7 +429,8 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
         if (!map->worldToMapNoThrow(viewpoint.first, viewpoint.second, mx, my)) {
           continue;
         }
-        if (map->getCost(mx, my) >= params.occ_threshold) {
+        const int viewpoint_cost = map->getCost(mx, my);
+        if (viewpoint_cost < 0 || viewpoint_cost >= params.occ_threshold) {
           continue;
         }
 
@@ -509,9 +510,11 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
     double best_score = std::numeric_limits<double>::infinity();
     std::optional<FrontierLike> best_frontier;
     const OccupancyGrid2d & safety_costmap = costmap.has_value() ? *costmap : *map;
+    const bool check_suppression = frontier_suppression_ && suppression_runtime_active(callbacks.now_ns());
     const auto score_goal = [&](const FrontierLike & candidate) {
       const auto goal = frontier_position(candidate);
-      if (std::hypot(goal.first - current_pose.position.x, goal.second - current_pose.position.y) <
+      if ((check_suppression && frontier_suppression_->is_suppressed(candidate)) ||
+        std::hypot(goal.first - current_pose.position.x, goal.second - current_pose.position.y) <
         params.frontier_selection_min_distance || frontier_cost_status(candidate).has_value())
       {
         return false;
@@ -576,6 +579,54 @@ FrontierSelectionResult FrontierExplorerCore::select_frontier(
     return {std::nullopt, ""};
   }
   return {ordered_frontiers.front(), "mrtsp"};
+}
+
+std::optional<FrontierLike> FrontierExplorerCore::select_safety_recovery_goal(
+  const geometry_msgs::msg::Pose & current_pose) const
+{
+  if (params.selection_mode != "safety" || !map || !costmap) {
+    return std::nullopt;
+  }
+  const std::pair<double, double> start{current_pose.position.x, current_pose.position.y};
+  const auto start_cost = world_point_cost(costmap, start);
+  if (!start_cost || *start_cost < params.occ_threshold || *start_cost >= 100) {
+    return std::nullopt;
+  }
+  if (last_safety_recovery_start &&
+    std::hypot(
+      start.first - last_safety_recovery_start->first,
+      start.second - last_safety_recovery_start->second) < 0.25)
+  {
+    return std::nullopt;
+  }
+
+  for (double radius : {0.40, 0.60, 0.80}) {
+    std::optional<FrontierLike> best;
+    double best_score = std::numeric_limits<double>::infinity();
+    for (int direction = 0; direction < 16; ++direction) {
+      const double angle = detail::kPi * direction / 8.0;
+      const std::pair<double, double> goal{
+        start.first + radius * std::cos(angle), start.second + radius * std::sin(angle)};
+      const auto map_cost = world_point_cost(map, goal);
+      const FrontierLike candidate(goal, goal, 0);
+      if (!map_cost || *map_cost != 0 || frontier_cost_status(candidate)) {
+        continue;
+      }
+      const auto path = compute_safety_path_score(
+        *costmap, current_pose, goal, params.safety_robot_radius_m,
+        params.safety_preferred_clearance_m, params.safety_distance_weight,
+        params.safety_clearance_weight, params.occ_threshold, true);
+      const double score = params.safety_distance_weight * path.path_length_m + path.clearance_cost;
+      if (path.reachable && score < best_score) {
+        best_score = score;
+        best = candidate;
+      }
+    }
+    if (best) {
+      return best;
+    }
+  }
+  return std::nullopt;
 }
 
 void FrontierExplorerCore::record_start_pose(const geometry_msgs::msg::Pose & current_pose)
@@ -662,6 +713,12 @@ geometry_msgs::msg::PoseStamped FrontierExplorerCore::build_goal_pose(
   goal_pose.header.frame_id = params.global_frame;
   goal_pose.pose.position.x = target_x;
   goal_pose.pose.position.y = target_y;
+  if (params.selection_mode == "observation" && params.observation_lidar_fov_deg < 360.0) {
+    const auto [frontier_x, frontier_y] = frontier_reference_point(target_frontier);
+    goal_pose.pose.orientation = detail::quaternion_from_yaw(
+      std::atan2(frontier_y - target_y, frontier_x - target_x));
+    return goal_pose;
+  }
   // Default heading follows the travel vector toward the selected target frontier.
   // This avoids forcing a stale "current heading" orientation at goal completion.
   goal_pose.pose.orientation = current_pose.orientation;

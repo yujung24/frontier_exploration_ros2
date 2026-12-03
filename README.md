@@ -18,7 +18,7 @@ ros2 launch frontier_exploration_ros2 custom_world.launch.py \
 ### Terminal 2: SLAM Toolbox
 
 ```bash
-ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true
+ros2 launch frontier_exploration_ros2 burger_slam.launch.py use_sim_time:=true
 ```
 
 ### Terminal 3: Nav2
@@ -27,6 +27,10 @@ ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true
 cd ~/colcon_ws/src/frontier_exploration_ros2
 ros2 launch ./launch/burger_navigation.launch.py use_sim_time:=true
 ```
+
+The Burger launch uses Nav2 Regulated Pure Pursuit to turn toward the path
+before following it through corners. Its `GridBased` planner uses Smac 2D
+to plan through known space.
 
 ## 2. Frontier Selection Methods
 
@@ -38,8 +42,12 @@ Run only one frontier explorer at a time.
 Selects frontiers based on path cost and obstacle clearance.
 Safety rejects blocked targets and paths below the robot's minimum clearance.
 If the representative target fails these checks, Safety scores nearby known-free
-approach points. It waits for updated map data when no eligible goal remains.
-Low observation gain alone does not cancel an active Safety goal.
+approach points and retries frontier extraction on the raw SLAM map if the
+processed map yields no reachable candidate. With the stock parameters, the
+Safety launch cancels a frontier after 60 seconds without meaningful progress
+and suppresses the region for 90 seconds. When all candidates are suppressed,
+the robot returns to the exploration start while waiting for a new candidate. Custom parameter files can configure the watchdog and
+suppression behavior. Low observation gain alone does not cancel an active Safety goal.
 
 ```bash
 ros2 launch frontier_exploration_ros2 frontier_explorer.launch.py \

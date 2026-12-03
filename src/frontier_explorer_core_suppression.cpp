@@ -160,7 +160,7 @@ void FrontierExplorerCore::handle_all_frontiers_suppressed(
   }
 
   if (is_pose_within_xy_tolerance(current_pose, start_pose->pose)) {
-    callbacks.log_info("All frontiers remain suppressed; staying at the start pose while waiting");
+    callbacks.log_info("No reachable exploration frontier is available; staying at the start pose while waiting");
     suppressed_return_to_start_started = true;
     return;
   }
@@ -168,7 +168,7 @@ void FrontierExplorerCore::handle_all_frontiers_suppressed(
   suppressed_return_to_start_started = true;
   std::ostringstream oss;
   oss << std::fixed << std::setprecision(2)
-      << "All frontiers are temporarily suppressed, returning to start pose while waiting: ("
+      << "No reachable exploration frontier is available; returning to start pose while waiting: ("
       << start_pose->pose.position.x << ", "
       << start_pose->pose.position.y << ")";
 

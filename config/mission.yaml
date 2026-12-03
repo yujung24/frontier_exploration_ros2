@@ -1,25 +1,28 @@
-# Fixed post-exploration destinations by world.
-# The mission manager captures the robot's first available map -> base-frame pose
-# automatically, then uses the matching destination below for final navigation.
+# Fixed global-planning endpoints selected from each ground-truth free-space map.
+# Both points have at least 0.35 m obstacle clearance and lie toward the SW/NE
+# ends of the free-space footprint. The planner itself still uses the explored SLAM costmap.
 worlds:
-  default:
-    position:
-      x: 0.0
-      y: 0.0
-      z: 0.0
-    orientation:
-      x: 0.0
-      y: 0.0
-      z: 0.0
-      w: 1.0
-
+  different_room_sizes:
+    global_plan_start: {x: -3.62, y: -0.32, yaw: 0.6754}
+    goal: {x: 3.62, y: 5.48, yaw: 0.6754}
+  map_1:
+    global_plan_start: {x: -0.72, y: -4.32, yaw: 0.6821}
+    goal: {x: 9.93, y: 4.33, yaw: 0.6821}
+  map_2:
+    global_plan_start: {x: -0.72, y: -4.32, yaw: 0.6821}
+    goal: {x: 9.58, y: 3.98, yaw: 0.6821}
+  map_3:
+    global_plan_start: {x: -0.425, y: -2.925, yaw: 0.6821}
+    goal: {x: 9.63, y: 4.03, yaw: 0.6821}
+  map_4:
+    global_plan_start: {x: -0.42, y: -1.38, yaw: 0.4780}
+    goal: {x: 9.83, y: 3.93, yaw: 0.4780}
   mixed_rooms:
-    position:
-      x: 0.0
-      y: 0.0
-      z: 0.0
-    orientation:
-      x: 0.0
-      y: 0.0
-      z: 0.0
-      w: 1.0
+    global_plan_start: {x: -0.47, y: -2.92, yaw: 0.6789}
+    goal: {x: 6.78, y: 2.93, yaw: 0.6789}
+  turning_corridors:
+    global_plan_start: {x: -0.12, y: -3.07, yaw: 0.4608}
+    goal: {x: 6.83, y: 0.38, yaw: 0.4608}
+  two_passages:
+    global_plan_start: {x: -0.47, y: -2.88, yaw: 0.6756}
+    goal: {x: 6.78, y: 2.93, yaw: 0.6756}

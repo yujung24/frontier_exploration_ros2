@@ -319,7 +319,7 @@ FrontierExplorerNode::FrontierExplorerNode(const rclcpp::NodeOptions & options)
     params_.optimized_map_topic,
     10);
   frontier_list_pub_ = this->create_publisher<geometry_msgs::msg::PoseArray>(
-    "frontier_list", 10);
+    "frontier_list", rclcpp::QoS(1).transient_local());
   if (control_service_enabled_) {
     control_service_ = this->create_service<srv::ControlExploration>(
       "control_exploration",

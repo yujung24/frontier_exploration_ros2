@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import csv
 import json
 import math
 import time
@@ -140,8 +141,8 @@ def map_world_to_index(map_msg, world_x, world_y):
     dy = world_y - oy
     local_x = cos_yaw * dx + sin_yaw * dy
     local_y = -sin_yaw * dx + cos_yaw * dy
-    ix = int(math.floor(local_x / info.resolution))
-    iy = int(math.floor(local_y / info.resolution))
+    ix = np.floor(local_x / info.resolution).astype(np.intp)
+    iy = np.floor(local_y / info.resolution).astype(np.intp)
     return ix, iy
 
 
@@ -154,6 +155,13 @@ class CoverageMonitor(Node):
             args.reference_map, args
         )
         self.total_cells = int(np.count_nonzero(self.reference_floor))
+        ref_y, ref_x = np.nonzero(self.reference_floor)
+        local_x = (ref_x + 0.5) * self.ref_resolution
+        local_y = (ref_y + 0.5) * self.ref_resolution
+        ref_cos = math.cos(self.ref_yaw)
+        ref_sin = math.sin(self.ref_yaw)
+        self.floor_world_x = self.ref_ox + ref_cos * local_x - ref_sin * local_y
+        self.floor_world_y = self.ref_oy + ref_sin * local_x + ref_cos * local_y
         self.latest_explored = 0
         self.latest_coverage = 0.0
         self.finished = False
@@ -164,6 +172,15 @@ class CoverageMonitor(Node):
         self.create_subscription(OccupancyGrid, args.map_topic, self.map_callback, 10)
         self.create_subscription(Empty, args.completion_topic, self.completion_callback, 10)
         self.stop_client = self.create_client(ControlExploration, args.service_name)
+
+        self.started_ros_seconds = None
+        if args.series_output:
+            self.series_path = Path(args.series_output).expanduser().resolve()
+            self.series_path.parent.mkdir(parents=True, exist_ok=True)
+            with self.series_path.open("w", newline="", encoding="utf-8") as stream:
+                csv.writer(stream).writerow(
+                    ["ros_seconds", "elapsed_since_first_map_s", "explored_cells", "total_cells", "coverage"]
+                )
 
         height, width = self.reference_floor.shape
         self.get_logger().info(
@@ -183,25 +200,10 @@ class CoverageMonitor(Node):
         slam = np.asarray(msg.data, dtype=np.int16).reshape((height, width))
         slam_free = (slam >= 0) & (slam <= int(self.args.free_threshold))
 
-        slam_free_on_ref = np.zeros(self.reference_floor.shape, dtype=bool)
-        cos_yaw = math.cos(self.ref_yaw)
-        sin_yaw = math.sin(self.ref_yaw)
-
-        ref_height, ref_width = self.reference_floor.shape
-        for ref_y in range(ref_height):
-            local_y = (ref_y + 0.5) * self.ref_resolution
-            for ref_x in range(ref_width):
-                if not self.reference_floor[ref_y, ref_x]:
-                    continue
-                local_x = (ref_x + 0.5) * self.ref_resolution
-                wx = self.ref_ox + cos_yaw * local_x - sin_yaw * local_y
-                wy = self.ref_oy + sin_yaw * local_x + cos_yaw * local_y
-                ix, iy = map_world_to_index(msg, wx, wy)
-                if 0 <= ix < width and 0 <= iy < height:
-                    slam_free_on_ref[ref_y, ref_x] = bool(slam_free[iy, ix])
-
-        total_cells = np.count_nonzero(self.reference_floor)
-        explored_cells = np.count_nonzero(self.reference_floor & slam_free_on_ref)
+        ix, iy = map_world_to_index(msg, self.floor_world_x, self.floor_world_y)
+        in_bounds = (ix >= 0) & (ix < width) & (iy >= 0) & (iy < height)
+        total_cells = self.total_cells
+        explored_cells = np.count_nonzero(slam_free[iy[in_bounds], ix[in_bounds]])
         coverage = explored_cells / total_cells if total_cells > 0 else 0.0
         self.latest_explored = int(explored_cells)
         self.latest_coverage = float(coverage)
@@ -217,8 +219,16 @@ class CoverageMonitor(Node):
                 f"Exploration progress: {coverage:.2%} ({explored_cells}/{total_cells} cells), target={self.threshold:.0%}"
             )
 
-        if 10 * explored_cells >= 9 * total_cells and coverage + 1e-12 >= self.threshold:
-            now = self.get_clock().now().nanoseconds / 1e9
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.started_ros_seconds is None:
+            self.started_ros_seconds = now
+        if self.args.series_output:
+            with self.series_path.open("a", newline="", encoding="utf-8") as stream:
+                csv.writer(stream).writerow(
+                    [now, now - self.started_ros_seconds, explored_cells, total_cells, coverage]
+                )
+
+        if coverage >= self.threshold:
             wall_time = datetime.now(timezone.utc).isoformat()
             self.finished = True
             self.write_result("target_reached", now, wall_time)
@@ -304,6 +314,7 @@ def build_parser():
     parser.add_argument("--origin-y", type=float, default=0.0)
     parser.add_argument("--origin-yaw", type=float, default=0.0)
     parser.add_argument("--output", default="coverage_result.json")
+    parser.add_argument("--series-output", help="Write timestamped coverage samples to this CSV path")
     parser.add_argument("--coverage-reached-topic", default="coverage_target_reached")
     parser.add_argument("--auto-stop", action="store_true", default=True,
                         help="Also call the frontier control stop service (default: enabled)")

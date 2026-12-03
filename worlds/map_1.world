@@ -181,19 +181,21 @@
           </material>
         </visual>
         <collision name="obstacle_01_collision">
-          <pose>0.2250 1.8000 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>0.2250 1.8000 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>1.1500 0.8000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1300</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
         </collision>
         <visual name="obstacle_01_visual">
-          <pose>0.2250 1.8000 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>0.2250 1.8000 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>1.1500 0.8000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1300</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
           <material>
             <ambient>0.6314 0.3608 0.2627 1.0000</ambient>
@@ -201,19 +203,21 @@
           </material>
         </visual>
         <collision name="obstacle_02_collision">
-          <pose>8.6250 1.3500 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>8.6250 1.3500 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.9500 0.7000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1200</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
         </collision>
         <visual name="obstacle_02_visual">
-          <pose>8.6250 1.3500 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>8.6250 1.3500 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.9500 0.7000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1200</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
           <material>
             <ambient>0.6314 0.3608 0.2627 1.0000</ambient>
@@ -221,19 +225,21 @@
           </material>
         </visual>
         <collision name="obstacle_03_collision">
-          <pose>6.2750 0.0250 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>6.2750 0.0250 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>1.3500 0.7500 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1400</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
         </collision>
         <visual name="obstacle_03_visual">
-          <pose>6.2750 0.0250 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>6.2750 0.0250 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>1.3500 0.7500 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1400</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
           <material>
             <ambient>0.6314 0.3608 0.2627 1.0000</ambient>
@@ -241,19 +247,21 @@
           </material>
         </visual>
         <collision name="obstacle_04_collision">
-          <pose>6.4750 -1.8500 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>6.4750 -1.8500 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>2.0500 0.8000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1500</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
         </collision>
         <visual name="obstacle_04_visual">
-          <pose>6.4750 -1.8500 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>6.4750 -1.8500 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>2.0500 0.8000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1500</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
           <material>
             <ambient>0.6314 0.3608 0.2627 1.0000</ambient>
@@ -261,19 +269,21 @@
           </material>
         </visual>
         <collision name="obstacle_05_collision">
-          <pose>2.9250 -1.9500 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>2.9250 -1.9500 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>1.1500 0.9000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1300</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
         </collision>
         <visual name="obstacle_05_visual">
-          <pose>2.9250 -1.9500 0.3000 0.0000 0.0000 0.0000</pose>
+          <pose>2.9250 -1.9500 0.1750 0 0 0</pose>
           <geometry>
-            <box>
-              <size>1.1500 0.9000 0.6000</size>
-            </box>
+            <cylinder>
+              <radius>0.1300</radius>
+              <length>0.3500</length>
+            </cylinder>
           </geometry>
           <material>
             <ambient>0.6314 0.3608 0.2627 1.0000</ambient>

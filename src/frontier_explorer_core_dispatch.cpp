@@ -110,7 +110,50 @@ void FrontierExplorerCore::try_send_next_goal()
   }
 
   bool escape_mode_active = false;
-  if (filtered_frontiers.empty() && !frontiers.empty()) {
+  bool found_frontiers = !frontiers.empty();
+  if (filtered_frontiers.empty() && frontiers.empty() && params.escape_enabled && min_goal_distance > 0.0) {
+    FrontierSnapshot escape_snapshot;
+    try {
+      escape_snapshot = get_frontier_snapshot(*current_pose, 0.0);
+    } catch (const std::out_of_range & exc) {
+      callbacks.log_warn(std::string("Skipping escape-mode frontier update: ") + exc.what());
+      return;
+    }
+
+    found_frontiers = !escape_snapshot.frontiers.empty();
+    FrontierSequence escape_filtered_frontiers = filter_frontiers_for_suppression(escape_snapshot.frontiers);
+    if (!escape_filtered_frontiers.empty()) {
+      filtered_frontiers = std::move(escape_filtered_frontiers);
+      escape_mode_active = true;
+      callbacks.log_info(
+        "No frontier survived the active minimum-distance filters (min_goal_distance=" +
+        detail::format_meters(min_goal_distance) +
+        "); retrying in escape mode with min-distance search and dispatch bypassed");
+    }
+  }
+
+  auto selection = select_frontier(filtered_frontiers, *current_pose);
+  if (!selection.frontier && params.selection_mode == "safety" &&
+    frontier_map_optimization_enabled())
+  {
+    // Map smoothing can erase frontiers near turns. Retry with raw SLAM cells while
+    // retaining the same goal, path, and suppression checks.
+    const auto raw_search = get_frontier(
+      *current_pose, *map, *costmap, local_costmap, min_goal_distance, false,
+      frontier_search_options());
+    found_frontiers = found_frontiers || !raw_search.frontiers.empty();
+    auto raw_frontiers = filter_frontiers_for_suppression(to_frontier_sequence(raw_search.frontiers));
+    if (!raw_frontiers.empty()) {
+      selection = select_frontier(raw_frontiers, *current_pose);
+      filtered_frontiers = std::move(raw_frontiers);
+      escape_mode_active = false;
+      if (selection.frontier) {
+        callbacks.log_info("Safety recovered a reachable frontier from the raw SLAM map");
+      }
+    }
+  }
+
+  if (filtered_frontiers.empty() && found_frontiers) {
     no_frontiers_reported = false;
     no_reachable_frontier_reported = false;
     publish_frontier_markers(filtered_frontiers);
@@ -122,40 +165,7 @@ void FrontierExplorerCore::try_send_next_goal()
     return;
   }
 
-  if (filtered_frontiers.empty() && frontiers.empty() && params.escape_enabled && min_goal_distance > 0.0) {
-    FrontierSnapshot escape_snapshot;
-    try {
-      escape_snapshot = get_frontier_snapshot(*current_pose, 0.0);
-    } catch (const std::out_of_range & exc) {
-      callbacks.log_warn(std::string("Skipping escape-mode frontier update: ") + exc.what());
-      return;
-    }
-
-    FrontierSequence escape_filtered_frontiers = filter_frontiers_for_suppression(escape_snapshot.frontiers);
-    if (escape_filtered_frontiers.empty() && !escape_snapshot.frontiers.empty()) {
-      no_frontiers_reported = false;
-      no_reachable_frontier_reported = false;
-      publish_frontier_markers(escape_filtered_frontiers);
-      if (!all_frontiers_suppressed_reported) {
-        callbacks.log_info("All currently detected frontiers are temporarily suppressed");
-        all_frontiers_suppressed_reported = true;
-      }
-      handle_all_frontiers_suppressed(*current_pose);
-      return;
-    }
-
-    if (!escape_filtered_frontiers.empty()) {
-      filtered_frontiers = std::move(escape_filtered_frontiers);
-      escape_mode_active = true;
-      callbacks.log_info(
-        "No frontier survived the active minimum-distance filters (min_goal_distance=" +
-        detail::format_meters(min_goal_distance) +
-        "); retrying in escape mode with min-distance search and dispatch bypassed");
-    }
-  }
-
   all_frontiers_suppressed_reported = false;
-  suppressed_return_to_start_started = false;
   if (filtered_frontiers.empty()) {
     no_reachable_frontier_reported = false;
     publish_frontier_markers(filtered_frontiers);
@@ -171,13 +181,25 @@ void FrontierExplorerCore::try_send_next_goal()
   }
 
   no_frontiers_reported = false;
-  auto selection = select_frontier(filtered_frontiers, *current_pose);
   if (escape_mode_active && selection.frontier.has_value()) {
     selection.mode = "escape";
   }
   publish_frontier_markers(filtered_frontiers);
 
   if (!selection.frontier.has_value()) {
+    const auto recovery = select_safety_recovery_goal(*current_pose);
+    if (recovery && send_pose_goal(
+        build_goal_pose(*recovery, *current_pose), "safety_recovery", recovery, {},
+        "Sending Safety recovery goal: " + describe_frontier(*recovery)))
+    {
+      suppressed_return_to_start_started = false;
+      last_safety_recovery_start = std::pair{current_pose->position.x, current_pose->position.y};
+      return;
+    }
+    // A frontier can remain visible while every candidate is unreachable from
+    // the robot's current pocket. Move back to the known start region so map
+    // updates can expose an alternate route instead of waiting in place.
+    handle_all_frontiers_suppressed(*current_pose);
     if (!no_reachable_frontier_reported) {
       callbacks.log_info(
         "No reachable frontier candidate is available right now; waiting for a map update");
@@ -195,6 +217,7 @@ void FrontierExplorerCore::try_send_next_goal()
     return;
   }
 
+  suppressed_return_to_start_started = false;
   send_frontier_goal(
     frontier_sequence,
     *current_pose,
@@ -210,6 +233,7 @@ void FrontierExplorerCore::reset_exploration_runtime_state(bool clear_maps)
   no_frontiers_reported = false;
   no_reachable_frontier_reported = false;
   all_frontiers_suppressed_reported = false;
+  last_safety_recovery_start.reset();
   return_to_start_started = false;
   return_to_start_completed = false;
   suppressed_return_to_start_started = false;
@@ -826,6 +850,11 @@ bool FrontierExplorerCore::dispatch_pending_frontier_goal(
 
 void FrontierExplorerCore::handle_exploration_complete(const geometry_msgs::msg::Pose & current_pose)
 {
+  // Initial SLAM/costmap snapshots may contain no frontiers while sensors settle.
+  // Keep processing updates during the configured startup grace period.
+  if (suppression_enabled() && !suppression_runtime_active(callbacks.now_ns())) {
+    return;
+  }
   callbacks.on_exploration_complete();
 
   if (return_to_start_completed) {
@@ -1121,8 +1150,20 @@ void FrontierExplorerCore::get_result_callback(
       goal_kind == "suppressed_return_to_start")
     {
       callbacks.log_info("Reached start pose while frontiers remain temporarily suppressed");
+    } else if (
+      status == action_msgs::msg::GoalStatus::STATUS_SUCCEEDED && goal_kind == "safety_recovery")
+    {
+      callbacks.log_info("Safety recovery goal reached");
     } else if (status == action_msgs::msg::GoalStatus::STATUS_SUCCEEDED) {
       callbacks.log_info("Frontier goal reached");
+      if (
+        goal_kind == "frontier" && context.has_value() && context->frontier.has_value() &&
+        suppression_runtime_active(callbacks.now_ns()))
+      {
+        ensure_frontier_suppression()->record_successful_visit(
+          *context->frontier, callbacks.now_ns());
+        callbacks.log_info("Temporarily suppressing a reached frontier to avoid revisiting it");
+      }
     } else if (status == action_msgs::msg::GoalStatus::STATUS_CANCELED) {
       // Expected during explicit preemption/cancel paths.
       callbacks.log_debug(goal_kind + " was canceled before completion");
@@ -1186,6 +1227,9 @@ void FrontierExplorerCore::get_result_callback(
 
   if (goal_kind != "frontier") {
     clear_post_goal_wait_state();
+    if (goal_kind == "safety_recovery" && status == action_msgs::msg::GoalStatus::STATUS_SUCCEEDED) {
+      try_send_next_goal();
+    }
     return;
   }
 

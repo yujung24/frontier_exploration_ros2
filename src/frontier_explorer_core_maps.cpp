@@ -107,7 +107,8 @@ void FrontierExplorerCore::ingestRawMapUpdate(const OccupancyGrid2d & map_msg)
 
 bool FrontierExplorerCore::active_frontier_goal_in_progress() const
 {
-  return goal_in_progress && active_goal_kind == "frontier";
+  return goal_in_progress &&
+         (active_goal_kind == "frontier" || active_goal_kind == "safety_recovery");
 }
 
 void FrontierExplorerCore::commit_deferred_costmap_search_input_updates()
@@ -193,7 +194,8 @@ void FrontierExplorerCore::costmapCallback(const OccupancyGrid2d & map_msg)
     costmap = map_msg;
     pending_costmap_search_input_update = true;
 
-    const auto active_goal_cost_status = params.goal_skip_on_blocked_goal ?
+    const auto active_goal_cost_status =
+      (params.goal_skip_on_blocked_goal || active_goal_kind == "safety_recovery") ?
       frontier_cost_status(active_goal_frontier) : std::optional<std::string>{};
 
     if (active_goal_cost_status.has_value()) {
@@ -233,7 +235,8 @@ void FrontierExplorerCore::localCostmapCallback(const OccupancyGrid2d & map_msg)
     local_costmap = map_msg;
     pending_local_costmap_search_input_update = true;
 
-    const auto active_goal_cost_status = params.goal_skip_on_blocked_goal ?
+    const auto active_goal_cost_status =
+      (params.goal_skip_on_blocked_goal || active_goal_kind == "safety_recovery") ?
       frontier_cost_status(active_goal_frontier) : std::optional<std::string>{};
 
     if (active_goal_cost_status.has_value()) {

@@ -15,6 +15,7 @@ from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from tf2_ros import Buffer, TransformException, TransformListener
 
+from frontier_exploration_ros2.srv import ControlExploration
 from travel_time.continuous_timing import (
     InvalidMotionState,
     InvalidTimingPath,
@@ -36,15 +37,14 @@ def yaw_of(q):
     return math.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
 
 
-def stamp_ns(stamp):
-    return stamp.sec * 1_000_000_000 + stamp.nanosec
-
-
 class TravelTimeSelector(Node):
     def __init__(self):
         super().__init__("travel_time_selector")
         self.frontier_list = None
         self.current_goal_active = False
+        self.current_goal_handle = None
+        self.goal_cancel_sent = False
+        self.stopping = False
         self.grid = None
         self.odometry = None
         self.batch = None
@@ -58,8 +58,8 @@ class TravelTimeSelector(Node):
         self.planner_id = self.declare_parameter("planner_id", "GridBased").value
         self.min_goal_distance = float(self.declare_parameter("frontier_selection_min_distance", 0.5).value)
 
-        self.create_subscription(PoseArray, "/frontier_list", self.frontiers_callback, 10)
         map_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(PoseArray, "/frontier_list", self.frontiers_callback, map_qos)
         self.create_subscription(OccupancyGrid, "/map", self.map_callback, map_qos)
         self.create_subscription(Odometry, "/odom", self.odometry_callback, qos_profile_sensor_data)
 
@@ -67,6 +67,7 @@ class TravelTimeSelector(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.nav_client = ActionClient(self, NavigateToPose, "navigate_to_pose")
         self.planner = ActionClient(self, ComputePathToPose, "compute_path_to_pose")
+        self.create_service(ControlExploration, "control_travel_time", self.stop_selection)
         self.selection_timer = self.create_timer(
             0.05,
             self.update_selection,
@@ -96,34 +97,33 @@ class TravelTimeSelector(Node):
         self.odometry = msg
 
     def get_robot_pose(self, body_frame):
-        try:
-            transform = self.tf_buffer.lookup_transform("map", body_frame, rclpy.time.Time())
-        except TransformException:
-            return None
+        transform = self.tf_buffer.lookup_transform("map", body_frame, rclpy.time.Time())
         position = transform.transform.translation
-        return position.x, position.y, yaw_of(transform.transform.rotation), transform
+        return position.x, position.y, yaw_of(transform.transform.rotation)
 
     def motion_snapshot(self):
         msg = self.odometry
-        if msg is None or msg.header.frame_id != "odom":
-            return None
+        if msg is None:
+            return None, "Odometry has not arrived on /odom"
+        if msg.header.frame_id != "odom":
+            return None, f"Odometry frame is '{msg.header.frame_id}', expected 'odom'"
         if msg.child_frame_id not in ("base_link", "base_footprint"):
-            return None
-        pose = self.get_robot_pose(msg.child_frame_id)
-        if pose is None:
-            return None
-        x, y, yaw, transform = pose
+            return None, f"Odometry child frame is '{msg.child_frame_id}'"
+        try:
+            x, y, yaw = self.get_robot_pose(msg.child_frame_id)
+        except TransformException as exc:
+            return None, f"map -> {msg.child_frame_id} TF unavailable: {exc}"
         v = msg.twist.twist.linear
         w = msg.twist.twist.angular
         if not all(map(math.isfinite, (x, y, yaw, v.x, v.y, v.z, w.x, w.y, w.z))):
-            return None
+            return None, "Pose or odometry velocities are not finite"
         if math.hypot(v.y, v.z) > 0.01 or math.hypot(w.x, w.y) > 0.01:
-            return None
+            return None, "Odometry has lateral or out-of-plane motion"
         try:
             validate_motion_state(v.x, w.z)
-        except InvalidMotionState:
-            return None
-        return SimpleNamespace(xy=(x, y), yaw=yaw, v=v.x, w=w.z)
+        except InvalidMotionState as exc:
+            return None, str(exc)
+        return SimpleNamespace(xy=(x, y), yaw=yaw, v=v.x, w=w.z), None
 
     def goal_pose(self, x, y):
         pose = PoseStamped()
@@ -135,7 +135,7 @@ class TravelTimeSelector(Node):
         return pose
 
     def frontiers_callback(self, msg):
-        if msg.header.frame_id != "map":
+        if self.stopping or msg.header.frame_id != "map":
             return
         candidates = tuple((p.position.x, p.position.y) for p in msg.poses)
         if candidates != self.frontier_list:
@@ -149,7 +149,7 @@ class TravelTimeSelector(Node):
         if self.batch is not None:
             self.poll_plan(now)
             return
-        if self.current_goal_active or not self.frontier_list or now < self.retry_at:
+        if self.stopping or self.current_goal_active or not self.frontier_list or now < self.retry_at:
             return
         if self.grid is None:
             self.diagnose("Travel-time selector waiting: /map unavailable")
@@ -160,21 +160,8 @@ class TravelTimeSelector(Node):
         if not self.nav_client.server_is_ready():
             self.diagnose("Travel-time selector waiting: navigate_to_pose server unavailable")
             return
-        motion = self.motion_snapshot()
+        motion, reason = self.motion_snapshot()
         if motion is None:
-            msg = self.odometry
-            if msg is None:
-                reason = "Odometry has not arrived on /odom"
-            elif msg.header.frame_id != "odom":
-                reason = f"Odometry frame is '{msg.header.frame_id}', expected 'odom'"
-            elif msg.child_frame_id not in ("base_link", "base_footprint"):
-                reason = f"Odometry child frame is '{msg.child_frame_id}'"
-            else:
-                try:
-                    self.tf_buffer.lookup_transform("map", msg.child_frame_id, rclpy.time.Time())
-                    reason = "Odometry stamps/TF stamps are stale or exceed the timing tolerance"
-                except TransformException as exc:
-                    reason = f"map -> {msg.child_frame_id} TF unavailable: {exc}"
             self.diagnose(f"Travel-time selector waiting: {reason}")
             return
         candidates = [
@@ -206,7 +193,7 @@ class TravelTimeSelector(Node):
     def request_path(self):
         batch = self.batch
         now = time.monotonic()
-        if now >= batch.deadline:
+        if self.stopping or now >= batch.deadline:
             self.finish_batch()
             return
         point = next(batch.candidates, None)
@@ -234,13 +221,10 @@ class TravelTimeSelector(Node):
 
     def poll_plan(self, now):
         batch = self.batch
-        if not batch.expired and now >= batch.request_deadline:
+        if self.stopping or now >= batch.request_deadline:
             batch.expired = True
         if batch.handle is None:
             if not batch.request.done():
-                if batch.expired and not batch.cancel_sent:
-                    batch.cancel_sent = True
-                    # Sending cancellation requires an accepted handle, retried below.
                 return
             handle = batch.request.result()
             if not handle.accepted:
@@ -288,7 +272,7 @@ class TravelTimeSelector(Node):
         batch = self.batch
         self.batch = None
         self.retry_at = time.monotonic() + 0.5
-        if batch.best_point is None:
+        if self.stopping or batch.best_point is None:
             return
         goal = NavigateToPose.Goal()
         goal.pose = self.goal_pose(*batch.best_point)
@@ -301,18 +285,47 @@ class TravelTimeSelector(Node):
         future.add_done_callback(self.goal_response_callback)
 
     def goal_response_callback(self, future):
-        handle = future.result()
+        try:
+            handle = future.result()
+        except Exception as exc:
+            self.current_goal_active = False
+            self.get_logger().warn(f"Travel-time goal request failed: {exc}")
+            return
         if not handle.accepted:
             self.current_goal_active = False
             return
+        self.current_goal_handle = handle
         handle.get_result_async().add_done_callback(self.result_callback)
+        if self.stopping:
+            self.cancel_navigation()
 
     def result_callback(self, future):
-        try:
-            status = future.result().status
-        except Exception:
-            status = None
+        self.current_goal_handle = None
+        self.goal_cancel_sent = False
         self.current_goal_active = False
+
+    def cancel_navigation(self):
+        if self.current_goal_handle is not None and not self.goal_cancel_sent:
+            self.goal_cancel_sent = True
+            self.current_goal_handle.cancel_goal_async()
+
+    def stop_selection(self, request, response):
+        if (
+            request.action != ControlExploration.Request.ACTION_STOP
+            or request.delay_seconds != 0.0
+            or request.quit_after_stop
+        ):
+            response.message = "The travel-time handoff supports immediate stop only"
+            return response
+        self.stopping = True
+        self.cancel_navigation()
+        response.accepted = True
+        response.state = (
+            ControlExploration.Request.STATE_STOPPING
+            if self.current_goal_active or self.batch is not None
+            else ControlExploration.Request.STATE_IDLE
+        )
+        return response
 
     def diagnose(self, message):
         if message != self.last_diagnostic:
@@ -323,9 +336,13 @@ class TravelTimeSelector(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = TravelTimeSelector()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

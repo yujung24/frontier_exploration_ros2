@@ -193,6 +193,25 @@ TEST(FrontierSuppressionTests, PruneExpiredRemovesAttemptsAndRegions)
   EXPECT_EQ(suppression.region_count(), 0U);
 }
 
+TEST(FrontierSuppressionTests, SuccessfulVisitTemporarilyFiltersTheReachedFrontier)
+{
+  FrontierSuppression suppression(FrontierSuppressionConfig{
+    1, 1.0, 0.5, 90.0, 20.0, 0.25, 8, 4, 0.3});
+  const auto visited = make_candidate(2.0, 2.0);
+  suppression.record_successful_visit(visited, 1'000'000'000);
+  const auto adjacent = make_candidate(2.4, 2.0);
+
+  ASSERT_EQ(suppression.region_count(), 1U);
+  EXPECT_TRUE(suppression.is_suppressed(visited));
+  EXPECT_FALSE(suppression.is_suppressed(adjacent));
+  const auto filtered = suppression.filter_frontiers({visited, adjacent});
+  ASSERT_EQ(filtered.size(), 1U);
+  EXPECT_DOUBLE_EQ(frontier_position(filtered.front()).first, 2.4);
+
+  suppression.prune_expired(92'000'000'000);
+  EXPECT_FALSE(suppression.is_suppressed(visited));
+}
+
 TEST(FrontierSuppressionTests, AttemptCapacityEvictsOldestRecord)
 {
   FrontierSuppression suppression(FrontierSuppressionConfig{
@@ -338,6 +357,35 @@ TEST(FrontierSuppressionCoreTests, AllSuppressedCanDispatchTemporaryReturnToStar
   ASSERT_EQ(dispatch_calls, 2);
   EXPECT_EQ(dispatched_goal_kinds.back(), "suppressed_return_to_start");
   EXPECT_FALSE(core.return_to_start_completed);
+}
+
+TEST(FrontierSuppressionCoreTests, UnreachableFrontiersCanDispatchTemporaryReturnToStart)
+{
+  int64_t now_ns = 1'000'000'000;
+  int dispatch_calls = 0;
+  auto core = make_suppression_core(&now_ns, &dispatch_calls);
+  core->params.selection_mode = "safety";
+  core->params.all_frontiers_suppressed_behavior = "return_to_start";
+
+  auto costmap_msg = build_grid(20, 20, 100);
+  costmap_msg.data[1 * 20 + 1] = 0;
+  core->costmap = OccupancyGrid2d(costmap_msg);
+  geometry_msgs::msg::PoseStamped start_pose;
+  start_pose.pose = make_pose(0.0, 0.0);
+  core->start_pose = start_pose;
+
+  core->try_send_next_goal();
+
+  ASSERT_EQ(dispatch_calls, 1);
+  EXPECT_EQ(core->active_goal_kind, "suppressed_return_to_start");
+
+  const int return_dispatch_id = core->current_dispatch_id;
+  auto handle = std::make_shared<FakeGoalHandle>();
+  core->goal_response_callback(return_dispatch_id, handle, true, "");
+  core->get_result_callback(
+    return_dispatch_id, action_msgs::msg::GoalStatus::STATUS_SUCCEEDED, 0, "", "");
+  core->try_send_next_goal();
+  EXPECT_EQ(dispatch_calls, 1);
 }
 
 TEST(FrontierSuppressionCoreTests, TemporaryReturnToStartPreemptsWhenFrontiersBecomeAvailableAgain)

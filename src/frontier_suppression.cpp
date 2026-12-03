@@ -174,6 +174,11 @@ void FrontierSuppression::prune_expired(int64_t now_ns)
   }
 }
 
+bool FrontierSuppression::is_suppressed(const FrontierLike & frontier) const
+{
+  return point_in_any_region(frontier_position(frontier));
+}
+
 FrontierSequence FrontierSuppression::filter_frontiers(const FrontierSequence & frontiers) const
 {
   if (state_.regions.empty()) {
@@ -187,7 +192,7 @@ FrontierSequence FrontierSuppression::filter_frontiers(const FrontierSequence & 
     // Suppression operates on the actual selected goal point, not on the centroid.
     // This matters because the planner is asked to navigate to the frontier goal point, and
     // that specific point is what has demonstrated repeated failure.
-    if (!point_in_any_region(frontier_position(frontier))) {
+    if (!is_suppressed(frontier)) {
       filtered.push_back(frontier);
     }
   }
@@ -349,6 +354,34 @@ void FrontierSuppression::record_failed_attempt(
     promote_attempt_to_region(goal_point, now_ns, log_warn);
     state_.attempts.erase(key);
   }
+}
+
+void FrontierSuppression::record_successful_visit(const FrontierLike & frontier, int64_t now_ns)
+{
+  prune_expired(now_ns);
+  const auto goal_point = frontier_position(frontier);
+  for (auto & region : state_.regions) {
+    if (point_in_region(goal_point, region)) {
+      region.last_updated_ns = now_ns;
+      remove_attempts_inside_region(region);
+      return;
+    }
+  }
+
+  while (state_.regions.size() >= static_cast<std::size_t>(config_.max_regions)) {
+    evict_oldest_region({});
+  }
+  // A successful visit only proves that this particular frontier goal was reached.
+  // Reusing the larger failure-region size can hide nearby, still useful frontiers
+  // (especially in narrow maps), so keep successful-visit suppression local to the
+  // frontier equivalence tolerance. Failed-attempt suppression retains its wider region.
+  const double successful_visit_side = std::max(0.2, 2.0 * config_.equivalence_tolerance);
+  state_.regions.push_back(SuppressedRegion{
+    goal_point,
+    successful_visit_side,
+    now_ns,
+  });
+  remove_attempts_inside_region(state_.regions.back());
 }
 
 void FrontierSuppression::start_goal_progress_tracking(int dispatch_id, int64_t now_ns)

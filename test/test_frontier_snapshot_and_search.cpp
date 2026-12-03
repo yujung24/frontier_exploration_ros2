@@ -16,6 +16,7 @@ limitations under the License.
 
 #include <gtest/gtest.h>
 
+#include <action_msgs/msg/goal_status.hpp>
 #include <geometry_msgs/msg/pose.hpp>
 #include <nav_msgs/msg/occupancy_grid.hpp>
 
@@ -322,11 +323,15 @@ TEST(FrontierSearchTests, VisibleRevealGainRespectsYawAndFov)
     6.0,
     1.0,
     1.0);
+  const auto short_range_gain = compute_visible_reveal_gain(
+    make_pose(3.0, 6.0, 0.0), occupancy_map, costmap, std::nullopt, 1.0, 1.0, 1.0);
 
   ASSERT_TRUE(east_gain.has_value());
   ASSERT_TRUE(north_gain.has_value());
+  ASSERT_TRUE(short_range_gain.has_value());
   EXPECT_GT(east_gain->visible_reveal_cell_count, 0);
   EXPECT_EQ(north_gain->visible_reveal_cell_count, 0);
+  EXPECT_EQ(short_range_gain->visible_reveal_cell_count, 0);
 }
 
 TEST(FrontierSearchTests, VisibleRevealGainStopsAtVirtualClusterBounds)
@@ -398,6 +403,32 @@ TEST(FrontierSearchTests, ExplorationCompleteCallbackRunsWhenNoFrontiersRemain)
   EXPECT_EQ(completion_calls, 1);
   EXPECT_EQ(frontier_search_calls, 1);
   EXPECT_TRUE(core->return_to_start_completed);
+}
+
+TEST(FrontierSearchTests, EmptyStartupMapWaitsForGraceBeforeCompletion)
+{
+  FrontierExplorerCoreParams params;
+  params.frontier_suppression_enabled = true;
+  params.frontier_suppression_startup_grace_period_s = 15.0;
+  params.return_to_start_on_complete = false;
+  int64_t now = 1'000'000'000;
+  int completions = 0;
+  FrontierExplorerCoreCallbacks callbacks;
+  callbacks.now_ns = [&now]() {return now;};
+  callbacks.get_current_pose = []() {
+      return std::optional<geometry_msgs::msg::Pose>(make_pose(2.0, 2.0));
+    };
+  callbacks.on_exploration_complete = [&completions]() {++completions;};
+  FrontierExplorerCore core(params, callbacks);
+  core.map = OccupancyGrid2d(build_grid(10, 10, 0));
+  core.costmap = OccupancyGrid2d(build_grid(10, 10, 0));
+  core.try_send_next_goal();
+  EXPECT_EQ(completions, 0);
+  EXPECT_FALSE(core.return_to_start_completed);
+  now += 16'000'000'000;
+  core.try_send_next_goal();
+  EXPECT_EQ(completions, 1);
+  EXPECT_TRUE(core.return_to_start_completed);
 }
 
 // Frontier snapshot cache behavior.
@@ -863,6 +894,37 @@ TEST(FrontierSelectionTests, ObservationModeProducesAViewpointGoal)
   EXPECT_EQ(frontier_position(sequence.front()), goal);
 }
 
+TEST(FrontierSelectionTests, ObservationModeChoosesVisibleApproachAndDispatchesItsHeading)
+{
+  auto core = make_snapshot_core();
+  core->params.selection_mode = "observation";
+  core->params.observation_sensor_range_m = 3.0;
+  core->params.observation_lidar_fov_deg = 10.0;
+  core->params.observation_lidar_ray_step_deg = 5.0;
+  core->params.observation_viewpoint_radius_m = 1.0;
+  core->params.observation_viewpoint_count = 4.0;
+  core->params.observation_gain_weight = 10.0;
+  auto grid = build_grid(20, 20, 0);
+  set_cells(grid, {{8, 9}}, -1);
+  core->map = OccupancyGrid2d(grid);
+
+  const FrontierSequence frontiers{make_frontier(8.5, 10.5)};
+  const auto pose = make_pose(10.5, 10.5);
+  const auto selection = core->select_frontier(frontiers, pose);
+  ASSERT_TRUE(selection.frontier.has_value());
+  const auto goal = core->build_goal_pose(*selection.frontier, pose);
+  EXPECT_NEAR(goal.pose.position.x, 8.5, 1e-9);
+  EXPECT_NEAR(goal.pose.position.y, 11.5, 1e-9);
+  EXPECT_NEAR(
+    2.0 * std::atan2(goal.pose.orientation.z, goal.pose.orientation.w), -std::acos(-1.0) / 2.0,
+    1e-9);
+
+  core->params.observation_gain_weight = 0.0;
+  const auto nearest = core->select_frontier(frontiers, pose);
+  ASSERT_TRUE(nearest.frontier.has_value());
+  EXPECT_NEAR(frontier_position(*nearest.frontier).first, 9.5, 1e-9);
+}
+
 TEST(FrontierSelectionTests, SafetyModeSelectsReachableFrontier)
 {
   auto core = make_snapshot_core();
@@ -915,6 +977,8 @@ TEST(FrontierSelectionTests, SafetyModeFindsNearbyApproachForBlockedRepresentati
   auto core = make_snapshot_core();
   core->params.selection_mode = "safety";
   core->params.occ_threshold = 65;
+  core->params.frontier_suppression_enabled = true;
+  core->params.frontier_suppression_attempt_threshold = 1;
   auto local_costmap = build_grid(20, 20, 0);
   set_cells(local_costmap, {{8, 10}}, 67);
   core->local_costmap = OccupancyGrid2d(local_costmap);
@@ -926,6 +990,50 @@ TEST(FrontierSelectionTests, SafetyModeFindsNearbyApproachForBlockedRepresentati
   EXPECT_EQ(selection.mode, "safety");
   EXPECT_NE(frontier_position(*selection.frontier), frontier_position(frontiers.front()));
   EXPECT_FALSE(core->frontier_cost_status(selection.frontier).has_value());
+
+  ASSERT_TRUE(core->send_frontier_goal({*selection.frontier}, pose, "test approach"));
+  core->get_result_callback(
+    core->current_dispatch_id, action_msgs::msg::GoalStatus::STATUS_ABORTED, 0, "");
+  ASSERT_EQ(core->suppressed_region_count(), 1U);
+  const auto alternative = core->select_frontier(frontiers, pose);
+  if (alternative.frontier) {
+    EXPECT_NE(frontier_position(*alternative.frontier), frontier_position(*selection.frontier));
+  }
+}
+
+TEST(FrontierSelectionTests, SafetyModeRetriesRawMapWhenProcessedFrontierIsUnreachable)
+{
+  FrontierExplorerCoreParams params;
+  params.selection_mode = "safety";
+  std::vector<std::pair<int, int>> free_cells;
+  for (int y = 3; y < 7; ++y) {
+    for (int x = 3; x < 7; ++x) {
+      free_cells.emplace_back(x, y);
+    }
+  }
+  auto [map, costmap] = simple_frontier_world(free_cells, {{8, 8}});
+
+  std::optional<GoalDispatchRequest> dispatch;
+  FrontierExplorerCoreCallbacks callbacks;
+  callbacks.get_current_pose = []() {return std::optional{make_pose(4.0, 4.0)};};
+  callbacks.wait_for_action_server = [](double) {return true;};
+  callbacks.dispatch_goal_request = [&dispatch](const auto & goal) {dispatch = goal;};
+  callbacks.frontier_search = [](const auto &, const auto &, const auto &, const auto &, double, bool) {
+      FrontierSearchResult result;
+      result.frontiers.push_back(make_frontier(8.5, 8.5));
+      result.robot_map_cell = {4, 4};
+      return result;
+    };
+  FrontierExplorerCore core(params, callbacks);
+  core.map = map;
+  core.costmap = costmap;
+  core.try_send_next_goal();
+
+  ASSERT_TRUE(dispatch.has_value());
+  EXPECT_EQ(dispatch->goal_kind, "frontier");
+  const auto & point = dispatch->goal_pose.pose.position;
+  const auto [x, y] = map.worldToMap(point.x, point.y);
+  EXPECT_EQ(map.getCost(x, y), 0);
 }
 
 TEST(FrontierSelectionTests, SafetyModePrefersLongerWideCorridorOverShorterNarrowCorridor)
@@ -1053,6 +1161,50 @@ TEST(FrontierSelectionTests, SafetyModeCanExitButCannotEnterInsufficientClearanc
     costmap, safe, {start_x, start_y}, 0.28, 0.80, 1.0, 3.0, 65).reachable);
   EXPECT_FALSE(compute_safety_path_score(
     costmap, pose, costmap.mapToWorld(4, 10), 0.28, 0.80, 1.0, 3.0, 65).reachable);
+}
+
+TEST(FrontierSelectionTests, SafetyModeCanLeaveInflationWithoutAllowingEntry)
+{
+  auto grid = build_grid(24, 24, 0);
+  grid.info.resolution = 0.05;
+  for (int y = 0; y < 24; ++y) {
+    set_cells(grid, {{0, y}}, 100);
+    set_cells(grid, {{2, y}}, 99);
+    set_cells(grid, {{3, y}}, 86);
+    set_cells(grid, {{4, y}}, 74);
+    set_cells(grid, {{5, y}}, 63);
+    set_cells(grid, {{6, y}}, 55);
+  }
+  const OccupancyGrid2d costmap(grid);
+  const auto evaluate = [&](int start_x, int goal_x) {
+      const auto start = costmap.mapToWorld(start_x, 10);
+      return compute_safety_path_score(
+        costmap, make_pose(start.first, start.second), costmap.mapToWorld(goal_x, 10),
+        0.28, 0.80, 1.0, 3.0, 65);
+    };
+  EXPECT_TRUE(evaluate(4, 12).reachable);
+  EXPECT_TRUE(evaluate(3, 12).reachable);
+  EXPECT_FALSE(evaluate(2, 12).reachable);
+  EXPECT_FALSE(evaluate(12, 4).reachable);
+
+  auto core = make_snapshot_core();
+  core->params.selection_mode = "safety";
+  core->params.safety_robot_radius_m = 0.28;
+  core->params.occ_threshold = 65;
+  core->map = OccupancyGrid2d(build_grid(24, 24, 0));
+  core->costmap = costmap;
+  core->local_costmap = costmap;
+  const auto start = costmap.mapToWorld(4, 10);
+  const auto pose = make_pose(start.first, start.second);
+  const auto recovery = core->select_safety_recovery_goal(pose);
+  ASSERT_TRUE(recovery.has_value());
+  EXPECT_FALSE(core->frontier_cost_status(recovery).has_value());
+  const auto inflated_start = costmap.mapToWorld(2, 10);
+  const auto inflated_recovery = core->select_safety_recovery_goal(
+    make_pose(inflated_start.first, inflated_start.second));
+  EXPECT_TRUE(inflated_recovery.has_value());
+  core->last_safety_recovery_start = start;
+  EXPECT_FALSE(core->select_safety_recovery_goal(pose).has_value());
 }
 
 }  // namespace

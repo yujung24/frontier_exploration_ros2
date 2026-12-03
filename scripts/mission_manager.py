@@ -41,6 +41,7 @@ class MissionManager(Node):
         self.declare_parameter("robot_base_frame", "base_footprint")
         self.declare_parameter("navigate_to_pose_action", "navigate_to_pose")
         self.declare_parameter("planner_id", "GridBased")
+        self.declare_parameter("wait_for_travel_time_selector", False)
         self.declare_parameter("control_exploration_service", "control_exploration")
         self.declare_parameter("coverage_reached_topic", "coverage_target_reached")
         self.declare_parameter("odom_topic", "odom")
@@ -59,13 +60,16 @@ class MissionManager(Node):
 
         world_name = self.get_parameter("world_name").value
         config_path = self.get_parameter("mission_config").value
-        self.configured_start, self.final_pose = self.load_route(config_path, world_name)
+        self.configured_start, self.configured_global_plan_start, self.final_pose = self.load_route(
+            config_path, world_name
+        )
         self.planner_id = self.get_parameter("planner_id").value
 
         self.state = self.EXPLORING
         self.started_wall = time.time()
         self.started_ros = self.get_clock().now()
         self.start_pose = self.configured_start
+        self.global_plan_start = self.configured_global_plan_start
         self.active_handle = None
         self.active_phase = "exploration"
         self.phase_started_wall = None
@@ -105,6 +109,9 @@ class MissionManager(Node):
             ControlExploration,
             self.get_parameter("control_exploration_service").value,
         )
+        self.travel_stop_client = None
+        if self.get_parameter("wait_for_travel_time_selector").value:
+            self.travel_stop_client = self.create_client(ControlExploration, "control_travel_time")
 
         coverage_topic = self.get_parameter("coverage_reached_topic").value
         self.create_subscription(Empty, coverage_topic, self.coverage_reached, 10)
@@ -121,7 +128,9 @@ class MissionManager(Node):
         else:
             self.result["start_pose"] = self.start_pose
         self.get_logger().info(
-            f"Mission Manager ready; state={self.state}, final={self.final_pose['position']}"
+            f"Mission Manager ready; state={self.state}, "
+            f"global_plan_start={self.global_plan_start['position'] if self.global_plan_start else 'captured start'}, "
+            f"final={self.final_pose['position']}"
         )
 
     def load_route(self, config_path, world_name):
@@ -141,8 +150,10 @@ class MissionManager(Node):
             raise RuntimeError(f"No mission destination for world '{world_name}' in {path}")
 
         start = selected.get("start")
+        global_plan_start = selected.get("global_plan_start")
         return (
             self.read_pose(start) if start is not None else None,
+            self.read_pose(global_plan_start) if global_plan_start is not None else None,
             self.read_pose(selected.get("goal", selected)),
         )
 
@@ -180,6 +191,8 @@ class MissionManager(Node):
                 "frame": self.global_frame,
             }
             self.result["start_pose"] = self.start_pose
+            if self.global_plan_start is None:
+                self.global_plan_start = self.start_pose
             self.get_logger().info("Captured exploration start pose in map frame")
         except TransformException as exc:
             self.get_logger().warn(f"Start pose TF not ready: {exc}")
@@ -203,6 +216,8 @@ class MissionManager(Node):
                 "frame": self.global_frame,
             }
             self.result["start_pose"] = self.start_pose
+            if self.global_plan_start is None:
+                self.global_plan_start = self.start_pose
         except TransformException:
             pass
 
@@ -252,6 +267,11 @@ class MissionManager(Node):
         if not self.stop_client.wait_for_service(timeout_sec=2.0):
             self.fail("control_exploration service is unavailable")
             return
+        if self.travel_stop_client is not None and not self.travel_stop_client.wait_for_service(
+            timeout_sec=2.0
+        ):
+            self.fail("control_travel_time service is unavailable")
+            return
 
         self.stop_deadline = time.monotonic() + self.cancel_timeout
         self.request_explorer_stop()
@@ -261,34 +281,43 @@ class MissionManager(Node):
         request.action = ControlExploration.Request.ACTION_STOP
         request.delay_seconds = 0.0
         request.quit_after_stop = False
-        self.stop_future = self.stop_client.call_async(request)
-        self.stop_future.add_done_callback(self.stop_response_callback)
+        stopped = self.result["navigation"].setdefault("cancel", {})
+        selector = stopped.get("explorer_idle") and self.travel_stop_client is not None
+        client = self.travel_stop_client if selector else self.stop_client
+        component = "travel_time" if selector else "explorer"
+        self.stop_future = client.call_async(request)
+        self.stop_future.add_done_callback(
+            lambda future: self.stop_response_callback(future, component)
+        )
 
-    def stop_response_callback(self, future):
+    def stop_response_callback(self, future, component):
         self.stop_future = None
         if self.state != self.CANCELING_FRONTIER_GOAL:
             return
         try:
             response = future.result()
             if not response.accepted:
-                self.fail(f"Frontier stop rejected: {response.message}")
+                self.fail(f"{component} stop rejected: {response.message}")
                 return
         except Exception as exc:
-            self.fail(f"Frontier stop service failed: {exc}")
+            self.fail(f"{component} stop service failed: {exc}")
             return
 
         if response.state == ControlExploration.Request.STATE_STOPPING:
             return
         if response.state != ControlExploration.Request.STATE_IDLE:
-            self.fail(f"Unexpected Frontier Explorer state after stop: {response.state}")
+            self.fail(f"Unexpected {component} state after stop: {response.state}")
+            return
+        self.result["navigation"]["cancel"][f"{component}_idle"] = True
+        if component == "explorer" and self.travel_stop_client is not None:
+            self.request_explorer_stop()
             return
         if not self.nav_client.wait_for_server(timeout_sec=2.0):
             self.fail("NavigateToPose action server is unavailable")
             return
 
         self.stop_deadline = None
-        self.result["navigation"]["cancel"] = {"explorer_idle": True}
-        self.get_logger().info("Frontier Explorer is idle; navigating to the starting pose")
+        self.get_logger().info("Exploration goals are idle; navigating to the global-plan start pose")
         self.begin_return()
 
     def begin_return(self):
@@ -296,34 +325,45 @@ class MissionManager(Node):
         self.result["state"] = self.state
         self.active_phase = "return"
         self.phase_started_wall = time.time()
+        return_pose = self.global_plan_start or self.start_pose
         self.result["navigation"]["return"] = {
             "start_wall_time": self.phase_started_wall,
             "start_pose": self.start_pose,
+            "goal": return_pose,
         }
-        self.send_goal(self.start_pose, "return")
+        self.send_goal(return_pose, "return")
 
     def begin_global_plan(self):
         self.state = self.PLANNING_GLOBAL_PATH
         self.result["state"] = self.state
         self.active_phase = "plan"
         self.phase_started_wall = time.time()
-        self.result["navigation"]["global_plan"] = {"planner_id": self.planner_id}
+        self.result["navigation"]["global_plan"] = {
+            "planner_id": self.planner_id,
+            "start": self.global_plan_start or self.start_pose,
+            "goal": self.final_pose,
+        }
         if not self.planner.wait_for_server(timeout_sec=2.0):
             self.fail("ComputePathToPose action server is unavailable")
             return
         request = ComputePathToPose.Goal()
-        request.start = self.pose_stamped(self.start_pose)
+        request.start = self.pose_stamped(self.global_plan_start or self.start_pose)
         request.goal = self.pose_stamped(self.final_pose)
         request.use_start = True
         request.planner_id = self.planner_id
+        self.plan_requested_at = time.monotonic()
         self.get_logger().info(f"Planning global path with {self.planner_id}")
         self.planner.send_goal_async(request).add_done_callback(
             lambda future: self.goal_response(future, "plan")
         )
 
     def global_plan_result(self, wrapped):
+        plan = self.result["navigation"]["global_plan"]
+        plan["request_elapsed_wall_s"] = time.monotonic() - self.plan_requested_at
+        plan["status"] = wrapped.status
         path = wrapped.result.path
         if wrapped.status != GoalStatus.STATUS_SUCCEEDED or not path.poses:
+            plan["success"] = False
             self.fail(f"Global planning returned no usable path (status={wrapped.status})")
             return
         positions = [pose.pose.position for pose in path.poses]
@@ -332,7 +372,7 @@ class MissionManager(Node):
             for first, second in zip(positions, positions[1:])
         )
         duration = wrapped.result.planning_time
-        self.result["navigation"]["global_plan"].update({
+        plan.update({
             "success": True,
             "path_length_m": length,
             "pose_count": len(path.poses),
@@ -457,7 +497,7 @@ class MissionManager(Node):
     def timeout_callback(self):
         if self.state == self.CANCELING_FRONTIER_GOAL:
             if time.monotonic() >= self.stop_deadline:
-                self.fail("Timed out waiting for Frontier Explorer to become idle")
+                self.fail("Timed out waiting for exploration goals to become idle")
             elif self.stop_future is None:
                 self.request_explorer_stop()
             return

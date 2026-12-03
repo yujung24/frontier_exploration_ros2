@@ -10,6 +10,7 @@ from launch_ros.actions import Node
 
 
 SAFETY_PARAMETER_OVERRIDES = {
+    "safety_robot_radius_m": float,
     "safety_preferred_clearance_m": float,
     "safety_clearance_weight": float,
     "frontier_suppression_enabled": bool,
@@ -33,7 +34,7 @@ def _parse_optional_bool(value: str, arg_name: str):
     )
 
 
-def _create_frontier_actions(context):
+def _create_frontier_actions(context, default_params):
     namespace = LaunchConfiguration("namespace")
     params_file = LaunchConfiguration("params_file")
     use_sim_time = LaunchConfiguration("use_sim_time")
@@ -79,6 +80,25 @@ def _create_frontier_actions(context):
     selection_mode_value = selection_mode.perform(context).strip().lower()
     if selection_mode_value:
         frontier_overrides["selection_mode"] = selection_mode_value
+
+    using_default_params = Path(params_file.perform(context)).resolve() == default_params.resolve()
+    if selection_mode_value == "safety" and using_default_params:
+        frontier_overrides.update({
+            "frontier_map_optimization_enabled": False,
+            "safety_robot_radius_m": 0.10,
+            # Graded inflation remains a clearance cost. Inscribed and lethal cells stay blocked.
+            "occ_threshold": 99,
+            # Keep a reachable viewpoint near a doorway eligible after a failed approach.
+            "frontier_selection_min_distance": 0.35,
+            "frontier_candidate_min_goal_distance_m": 0.35,
+            "frontier_suppression_enabled": True,
+            "frontier_suppression_attempt_threshold": 1,
+            "frontier_suppression_base_size_m": 0.50,
+            "frontier_suppression_expansion_size_m": 0.25,
+            "frontier_suppression_timeout_s": 45.0,
+            "frontier_suppression_no_progress_timeout_s": 60.0,
+            "all_frontiers_suppressed_behavior": "return_to_start",
+        })
 
     for name, value_type in SAFETY_PARAMETER_OVERRIDES.items():
         value = LaunchConfiguration(name).perform(context).strip()
@@ -154,6 +174,7 @@ def _create_frontier_actions(context):
                     "world_name": world_name,
                     "output": mission_output,
                     "planner_id": planner_id,
+                    "wait_for_travel_time_selector": selection_mode_value == "travel_time",
                     "use_sim_time": use_sim_time,
                 },
             ],
@@ -231,7 +252,7 @@ def generate_launch_description():
                 DeclareLaunchArgument(
                     name,
                     default_value="",
-                    description="Optional explorer override. Leave empty to use the parameter file.",
+                    description="Optional explorer override. Leave empty to use the launch default.",
                 )
                 for name in SAFETY_PARAMETER_OVERRIDES
             ],
@@ -275,6 +296,6 @@ def generate_launch_description():
                 default_value=str(Path(pkg_share) / "config" / "frontier_mission.rviz"),
                 description="RViz configuration used for live exploration visualization.",
             ),
-            OpaqueFunction(function=_create_frontier_actions),
+            OpaqueFunction(function=_create_frontier_actions, args=[default_params]),
         ]
     )

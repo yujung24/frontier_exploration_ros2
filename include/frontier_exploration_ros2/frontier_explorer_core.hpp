@@ -215,6 +215,8 @@ public:
   FrontierSelectionResult select_frontier(
     const FrontierSequence & frontiers,
     const geometry_msgs::msg::Pose & current_pose) const;
+  std::optional<FrontierLike> select_safety_recovery_goal(
+    const geometry_msgs::msg::Pose & current_pose) const;
 
   void record_start_pose(const geometry_msgs::msg::Pose & current_pose);
 
@@ -434,6 +436,7 @@ public:
   // Exploration completion/reporting flags.
   bool no_frontiers_reported{false};
   bool no_reachable_frontier_reported{false};
+  std::optional<std::pair<double, double>> last_safety_recovery_start;
   bool all_frontiers_suppressed_reported{false};
 
   // Post-goal settle and map-refresh gating state.

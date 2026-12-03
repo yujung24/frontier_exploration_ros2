@@ -22,6 +22,7 @@ SafetyPathScore compute_safety_path_score(
   double preferred_clearance_m,
   double distance_weight,
   double clearance_weight,
-  int occ_threshold);
+  int occ_threshold,
+  bool allow_inscribed_start = false);
 
 }  // namespace frontier_exploration_ros2
