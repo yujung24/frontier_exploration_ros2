@@ -1,0 +1,87 @@
+{
+  "state": "MISSION_FAILED",
+  "world_name": "mixed_rooms",
+  "exploration": {
+    "coverage_90_reached": true,
+    "exploration_reached_wall_time": 1796305986.4224117,
+    "exploration_mission_distance_m": 24.205382382853323,
+    "cumulative_turn_rad": 48.92357444780235,
+    "turning_time_sim_s": 99.95999999999995,
+    "pivot_time_sim_s": 34.714000000000155,
+    "exploration_distance_at_stop_m": 24.231902203121592
+  },
+  "navigation": {
+    "route_check": {
+      "attempts": [
+        {
+          "status": 4,
+          "request_elapsed_wall_s": 0.08603316000153427
+        }
+      ],
+      "status": 4,
+      "request_elapsed_wall_s": 0.08603316000153427,
+      "success": true
+    },
+    "cancel": {
+      "explorer_idle": true,
+      "travel_time_idle": true
+    },
+    "return": {
+      "start_wall_time": 1796305986.9488986,
+      "start_pose": {
+        "position": {
+          "x": 6.29246201152141e-05,
+          "y": -4.375236266623078e-06,
+          "z": -2.9420252421826984e-05
+        },
+        "orientation": {
+          "x": 0.00021663699241904687,
+          "y": 0.002724991921321611,
+          "z": 1.8098442094685295e-06,
+          "w": 0.9999962637351035
+        },
+        "frame": "map"
+      },
+      "goal": {
+        "position": {
+          "x": -0.47,
+          "y": -2.92,
+          "z": 0.0
+        },
+        "orientation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.3329685266609942,
+          "w": 0.9429379408281368
+        }
+      },
+      "elapsed_s": 31.217862367630005,
+      "elapsed_sim_s": 51.3,
+      "cumulative_turn_rad": 5.376901854117891,
+      "turning_time_sim_s": 15.57200000000006,
+      "pivot_time_sim_s": 5.031999999999982,
+      "success": false,
+      "status": "aborted"
+    }
+  },
+  "mission": {
+    "success": false,
+    "elapsed_s": 167.8263874053955,
+    "total_distance_m": 28.935456722962773
+  },
+  "start_pose": {
+    "position": {
+      "x": 6.29246201152141e-05,
+      "y": -4.375236266623078e-06,
+      "z": -2.9420252421826984e-05
+    },
+    "orientation": {
+      "x": 0.00021663699241904687,
+      "y": 0.002724991921321611,
+      "z": 1.8098442094685295e-06,
+      "w": 0.9999962637351035
+    },
+    "frame": "map"
+  },
+  "error": "return navigation aborted"
+}

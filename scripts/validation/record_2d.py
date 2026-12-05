@@ -2,6 +2,7 @@
 """Record live SLAM, robot TF and the mission's exact ComputePathToPose result."""
 import json
 import math
+import os
 import time
 from pathlib import Path
 import numpy as np
@@ -10,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
+from sensor_msgs.msg import Image as CameraImage
 from nav_msgs.msg import OccupancyGrid, Path as NavPath
 from tf2_ros import Buffer, TransformListener
 
@@ -23,6 +25,11 @@ class Recorder(Node):
         self.trail = []
         self.start = time.monotonic()
         self.global_writer = None
+        self.camera_writer = None
+        self.camera_final_writer = None
+        self.video_label = os.getenv('FRONTIER_VIDEO_LABEL', Path.cwd().name)
+        self.create_subscription(CameraImage, '/validation_camera/image_raw', self.camera_cb,
+                                 QoSProfile(depth=2, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.writer = self.open_video('exploration_and_global.mp4', 12)
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
@@ -36,6 +43,28 @@ class Recorder(Node):
         writer = cv2.VideoWriter(name, cv2.VideoWriter_fourcc(*'mp4v'), fps, (960,720))
         if not writer.isOpened(): raise RuntimeError(f'Cannot open video: {name}')
         return writer
+    def camera_cb(self, msg):
+        if msg.encoding not in ('rgb8', 'bgr8'):
+            return
+        image = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.step)
+        image = image[:, :msg.width * 3].reshape(msg.height, msg.width, 3)
+        frame = image.copy() if msg.encoding == 'bgr8' else cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
+        cv2.putText(frame, self.video_label, (12, 25), cv2.FONT_HERSHEY_SIMPLEX,
+                    .6, (255, 255, 255), 2, cv2.LINE_AA)
+        if self.camera_writer is None:
+            self.camera_writer = self.open_camera_video('gazebo_exploration_and_global.mp4', msg)
+        self.camera_writer.write(frame)
+        if self.plan:
+            if self.camera_final_writer is None:
+                self.camera_final_writer = self.open_camera_video('gazebo_final_navigation.mp4', msg)
+            self.camera_final_writer.write(frame)
+
+    def open_camera_video(self, name, msg):
+        writer = cv2.VideoWriter(name, cv2.VideoWriter_fourcc(*'mp4v'), 12, (msg.width, msg.height))
+        if not writer.isOpened():
+            raise RuntimeError(f'Cannot open video: {name}')
+        return writer
+
     def map_cb(self, msg):
         self.grid = msg
     def path_cb(self, msg):
@@ -83,14 +112,20 @@ class Recorder(Node):
             x,y=pix(self.trail[-1]);draw.ellipse((x-5,y-5,x+5,y+5),fill=(0,220,210))
         font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',22)
         phase='Global planning + final navigation' if self.plan else 'Exploration / moving to fixed start'
-        draw.text((24,20),Path.cwd().name+' | Mode 1',font=font,fill='white')
+        draw.text((24,20),self.video_label,font=font,fill='white')
         draw.text((24,55),phase,font=font,fill='white')
         draw.text((24,675),'Blue: robot trail    Pink: exact mission global path',font=font,fill='white')
         Path('video_ready').touch()
+        if os.getenv('FRONTIER_SIM_DEADLINE'):
+            Path('sim_seconds.tmp').write_text(str(self.get_clock().now().nanoseconds / 1e9))
+            Path('sim_seconds.tmp').replace('sim_seconds')
         self.last_image=cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
         self.writer.write(self.last_image)
         if self.global_writer:self.global_writer.write(self.last_image)
     def close(self):
+        for writer in (self.camera_writer, self.camera_final_writer):
+            if writer is not None:
+                writer.release()
         for writer,fps in [(self.writer,12),(self.global_writer,2)]:
             if writer:
                 if self.last_image is not None:

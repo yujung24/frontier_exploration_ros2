@@ -1,0 +1,194 @@
+[INFO] [launch]: All log files can be found below /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/trials/observation/map_1/roslogs/2026-12-03-23-09-19-222742-yujung-ubuntu-209863
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [frontier_explorer-1]: process started with pid [209881]
+[INFO] [mission_manager.py-2]: process started with pid [209883]
+[frontier_explorer-1] [INFO]: Control service ready: '/control_exploration'
+[frontier_explorer-1] [INFO]: Frontier explorer initialized with selection_mode=observation, autostart=true, control_service_enabled=true, map '/map', global costmap '/global_costmap/costmap', local costmap '/local_costmap/costmap', frontier action 'navigate_to_pose'
+[frontier_explorer-1] [INFO]: Decision-map config: optimization=false, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=99, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.35, debug_outputs=disabled
+[frontier_explorer-1] [INFO]: MRTSP config: solver='dp', dp_candidate_limit=12, dp_planning_horizon=8, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[frontier_explorer-1] [INFO]: Using post-goal settle config: enabled=false, post_goal_min_settle=1.50s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=return_to_start
+[frontier_explorer-1] [INFO]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[frontier_explorer-1] [INFO]: Completion event enabled: topic='exploration_complete'
+[frontier_explorer-1] [INFO]: Frontier suppression enabled: threshold=1, base=0.50m, expansion=0.25m, timeout=45.00s, no_progress_timeout=60.00s, startup_grace=15.00s, max_attempts=256, max_regions=64
+[mission_manager.py-2] [WARN]: Start pose TF not ready: "map" passed to lookupTransform argument target_frame does not exist. 
+[mission_manager.py-2] [INFO]: Mission Manager ready; state=EXPLORING, global_plan_start={'x': -0.72, 'y': -4.32, 'z': 0.0}, final={'x': 9.93, 'y': 4.33, 'z': 0.0}
+[frontier_explorer-1] [INFO]: Recorded exploration start pose: (0.00, -0.00)
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(-0.34, 0.22), dispatch=(-0.15, 0.34), size=461
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Calibrated /map processing rate from startup samples: observed=1.00 Hz, configured=1.00 Hz, effective=1.00 Hz
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(0.55, -0.88), dispatch=(0.74, -0.46), size=324
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.34, -0.36), dispatch=(1.29, -0.67), size=112
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(2.09, 0.03), dispatch=(1.81, -0.62), size=168
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier suppression startup grace period elapsed; suppression is now active
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(2.16, 0.36), dispatch=(2.21, -0.32), size=286
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.81, 0.42), dispatch=(1.59, 0.21), size=276
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(2.27, 0.90), dispatch=(2.29, 0.61), size=136
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(2.27, 0.90), dispatch=(2.29, 0.61), size=136
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(2.14, 1.08), dispatch=(2.44, 0.71), size=117
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(2.17, 1.14), dispatch=(1.94, 0.91), size=202
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(2.53, 1.13), dispatch=(2.77, 1.44), size=18
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.68, 2.91), dispatch=(2.17, 2.78), size=157
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.82, 2.00), dispatch=(2.11, 2.34), size=16
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.82, 2.00), dispatch=(2.11, 2.34), size=16
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.89, 1.59), dispatch=(2.16, 1.89), size=30
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.89, 1.59), dispatch=(2.28, 1.61), size=30
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.14, 2.31), dispatch=(3.75, 2.28), size=71
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.14, 2.31), dispatch=(3.75, 2.28), size=71
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.12, 2.29), dispatch=(3.75, 2.28), size=69
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(0.81, -1.88), dispatch=(0.96, -1.26), size=134
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(1.57, -3.42), dispatch=(1.30, -3.15), size=309
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(3.07, -3.42), dispatch=(2.67, -3.39), size=5
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(3.87, -4.34), dispatch=(3.64, -4.05), size=30
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.39, -0.85), dispatch=(3.92, -0.84), size=32
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.39, -0.85), dispatch=(3.92, -0.84), size=32
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.39, -0.86), dispatch=(3.92, -0.84), size=31
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.57, -0.84), dispatch=(4.19, -1.03), size=33
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(4.62, -0.90), dispatch=(4.12, -0.79), size=26
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(5.37, -0.71), dispatch=(5.60, -0.41), size=53
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(5.84, -0.91), dispatch=(5.72, -0.99), size=68
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(6.32, -0.51), dispatch=(6.17, -0.39), size=83
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(6.32, -0.51), dispatch=(6.17, -0.39), size=83
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.12, 0.15), dispatch=(7.07, 0.16), size=202
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.70, -0.04), dispatch=(7.72, -0.09), size=221
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.22, -0.23), dispatch=(7.17, -0.24), size=6
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.46, -1.00), dispatch=(8.34, -0.51), size=212
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.54, -1.31), dispatch=(8.77, -1.09), size=200
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.60, -1.66), dispatch=(8.97, -1.39), size=142
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(9.02, -2.27), dispatch=(8.82, -2.24), size=260
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.87, -2.96), dispatch=(8.07, -3.09), size=180
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.12, -2.68), dispatch=(7.72, -2.64), size=7
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.12, -2.68), dispatch=(7.72, -2.64), size=7
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.23, -2.34), dispatch=(8.22, -2.69), size=8
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.06, -2.02), dispatch=(7.67, -1.99), size=97
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.80, -1.93), dispatch=(7.82, -1.79), size=24
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.11, -1.43), dispatch=(8.12, -1.84), size=74
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.16, -1.34), dispatch=(7.82, -1.39), size=11
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.16, -1.34), dispatch=(7.82, -1.39), size=11
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.38, -0.87), dispatch=(7.65, -1.18), size=5
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.38, -0.87), dispatch=(7.77, -0.89), size=5
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(6.76, 0.90), dispatch=(6.85, 0.32), size=104
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(9.46, 1.70), dispatch=(9.47, 1.66), size=52
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(9.52, 1.77), dispatch=(9.29, 1.47), size=45
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(8.66, 3.51), dispatch=(8.62, 3.51), size=151
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(7.62, 3.37), dispatch=(7.77, 3.56), size=129
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(6.52, 3.57), dispatch=(6.92, 3.61), size=297
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (observation): frontier reference=(6.66, 2.37), dispatch=(6.37, 2.61), size=405
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[mission_manager.py-2] [INFO]: Coverage reached; checking the final route before stopping exploration
+[mission_manager.py-2] [INFO]: Stopping Frontier Explorer and canceling active navigation goal
+[mission_manager.py-2] [INFO]: Exploration goals are idle; navigating to the global-plan start pose
+[mission_manager.py-2] [INFO]: Global path ready: 224 poses, 14.11 m
+[mission_manager.py-2] [INFO]: Navigating to the final destination
+[mission_manager.py-2] [INFO]: Mission complete
+[mission_manager.py-2] [INFO]: Mission result written to /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/trials/observation/map_1/mission.json
+[frontier_explorer-1] [INFO]: signal_handler(SIGINT/SIGTERM)
+[INFO] [frontier_explorer-1]: process has finished cleanly [pid 209881]
+[INFO] [mission_manager.py-2]: process has finished cleanly [pid 209883]

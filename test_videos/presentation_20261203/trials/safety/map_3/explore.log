@@ -1,0 +1,154 @@
+[INFO] [launch]: All log files can be found below /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/trials/safety/map_3/roslogs/2026-12-03-23-07-32-325882-yujung-ubuntu-207347
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [frontier_explorer-1]: process started with pid [207364]
+[INFO] [mission_manager.py-2]: process started with pid [207366]
+[frontier_explorer-1] [INFO]: Control service ready: '/control_exploration'
+[frontier_explorer-1] [INFO]: Frontier explorer initialized with selection_mode=safety, autostart=true, control_service_enabled=true, map '/map', global costmap '/global_costmap/costmap', local costmap '/local_costmap/costmap', frontier action 'navigate_to_pose'
+[frontier_explorer-1] [INFO]: Decision-map config: optimization=false, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=99, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.35, debug_outputs=disabled
+[frontier_explorer-1] [INFO]: MRTSP config: solver='dp', dp_candidate_limit=12, dp_planning_horizon=8, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[frontier_explorer-1] [INFO]: Using post-goal settle config: enabled=false, post_goal_min_settle=1.50s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=return_to_start
+[frontier_explorer-1] [INFO]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[frontier_explorer-1] [INFO]: Completion event enabled: topic='exploration_complete'
+[frontier_explorer-1] [INFO]: Frontier suppression enabled: threshold=1, base=0.50m, expansion=0.25m, timeout=45.00s, no_progress_timeout=60.00s, startup_grace=15.00s, max_attempts=256, max_regions=64
+[frontier_explorer-1] [INFO]: Recorded exploration start pose: (0.00, -0.00)
+[mission_manager.py-2] [WARN]: Start pose TF not ready: "map" passed to lookupTransform argument target_frame does not exist. 
+[mission_manager.py-2] [INFO]: Mission Manager ready; state=EXPLORING, global_plan_start={'x': -0.425, 'y': -2.925, 'z': 0.0}, final={'x': 9.63, 'y': 4.03, 'z': 0.0}
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(-0.67, 0.04), dispatch=(-0.65, -0.01), size=6
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [WARN]: Startup /map timing samples were unstable; using configured map_processing_rate_hz=1.00 Hz
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(0.49, 0.76), dispatch=(0.50, 0.64), size=53
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(0.68, 0.00), dispatch=(0.70, 0.02), size=9
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier suppression startup grace period elapsed; suppression is now active
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(1.60, -1.04), dispatch=(1.64, -0.98), size=55
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(2.37, -1.99), dispatch=(2.34, -1.98), size=113
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(1.10, -3.08), dispatch=(1.28, -3.17), size=225
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(-0.50, -4.08), dispatch=(-0.52, -4.07), size=41
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(3.40, -0.76), dispatch=(2.68, -0.62), size=51
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(3.47, -0.81), dispatch=(3.38, -0.97), size=49
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(3.70, 0.57), dispatch=(3.68, 0.63), size=26
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(4.12, 0.08), dispatch=(4.18, 0.03), size=11
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(5.16, -0.12), dispatch=(5.08, 0.28), size=93
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(4.42, 1.19), dispatch=(4.48, 1.18), size=22
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(3.39, 1.64), dispatch=(3.38, 1.68), size=21
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(5.31, 3.21), dispatch=(5.23, 3.23), size=50
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(5.98, 4.30), dispatch=(6.03, 4.28), size=14
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(6.55, -0.31), dispatch=(6.48, -0.42), size=90
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(7.50, -0.12), dispatch=(7.33, -0.52), size=101
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(8.24, -0.23), dispatch=(8.18, -0.27), size=367
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(8.61, 0.75), dispatch=(8.68, 0.68), size=57
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(9.90, 1.49), dispatch=(9.88, 1.53), size=8
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Canceling Safety goal: Current frontier target is blocked in local costmap (cost=99)
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(8.08, 3.25), dispatch=(8.43, 3.33), size=177
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(9.39, -2.12), dispatch=(8.98, -1.67), size=58
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: No reachable exploration frontier is available; returning to start pose while waiting: (0.00, -0.00)
+[frontier_explorer-1] [INFO]: No reachable frontier candidate is available right now; waiting for a map update
+[frontier_explorer-1] [INFO]: Frontiers are available again; preempting temporary return-to-start goal
+[frontier_explorer-1] [INFO]: Sending updated frontier goal (safety): frontier reference=(6.01, -2.39), dispatch=(6.03, -2.39), size=332
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(4.55, -3.51), dispatch=(4.48, -3.49), size=173
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [INFO]: Frontier goal reached
+[frontier_explorer-1] [INFO]: Temporarily suppressing a reached frontier to avoid revisiting it
+[frontier_explorer-1] [INFO]: Sending frontier goal (safety): frontier reference=(5.15, -3.96), dispatch=(5.18, -3.99), size=5
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[frontier_explorer-1] [WARN]: frontier finished with status STATUS_ABORTED (6), error_code=0, error_msg=''
+[frontier_explorer-1] [INFO]: No reachable exploration frontier is available; returning to start pose while waiting: (0.00, -0.00)
+[frontier_explorer-1] [INFO]: No reachable frontier candidate is available right now; waiting for a map update
+[frontier_explorer-1] [INFO]: Frontiers are available again; preempting temporary return-to-start goal
+[frontier_explorer-1] [INFO]: Sending updated frontier goal (safety): frontier reference=(0.12, 1.89), dispatch=(0.08, 1.86), size=29
+[frontier_explorer-1] [INFO]: Frontier goal accepted
+[mission_manager.py-2] [INFO]: Coverage reached; checking the final route before stopping exploration
+[mission_manager.py-2] [INFO]: Stopping Frontier Explorer and canceling active navigation goal
+[frontier_explorer-1] [INFO]: Canceling Safety goal: Stopping exploration
+[mission_manager.py-2] [INFO]: Exploration goals are idle; navigating to the global-plan start pose
+[mission_manager.py-2] [INFO]: Global path ready: 243 poses, 13.44 m
+[mission_manager.py-2] [INFO]: Navigating to the final destination
+[mission_manager.py-2] [INFO]: Mission complete
+[mission_manager.py-2] [INFO]: Mission result written to /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/trials/safety/map_3/mission.json
+[frontier_explorer-1] [INFO]: signal_handler(SIGINT/SIGTERM)
+[INFO] [frontier_explorer-1]: process has finished cleanly [pid 207364]
+[mission_manager.py-2] Traceback (most recent call last):
+[mission_manager.py-2]   File "/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/mission_manager.py", line 674, in <module>
+[mission_manager.py-2]     main()
+[mission_manager.py-2]   File "/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/mission_manager.py", line 665, in main
+[mission_manager.py-2]     rclpy.spin(node)
+[mission_manager.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[mission_manager.py-2]     executor.spin_once()
+[mission_manager.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[mission_manager.py-2]     self._spin_once_impl(timeout_sec)
+[mission_manager.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[mission_manager.py-2]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[mission_manager.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[mission_manager.py-2]     return next(self._cb_iter)
+[mission_manager.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 649, in _wait_for_ready_callbacks
+[mission_manager.py-2]     raise ExternalShutdownException()
+[mission_manager.py-2] rclpy.executors.ExternalShutdownException
+[ERROR] [mission_manager.py-2]: process has died [pid 207366, exit code 1, cmd '/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/mission_manager.py --ros-args --log-level info --ros-args -r __node:=mission_manager -r __ns:=/ --params-file /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/shared.yaml --params-file /tmp/launch_params_sd4m4_8h'].

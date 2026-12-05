@@ -1,0 +1,745 @@
+[INFO] [launch]: All log files can be found below /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/trials/travel_time/mixed_rooms/roslogs/2026-12-03-22-50-31-884602-yujung-ubuntu-186155
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [186263]
+[INFO] [smoother_server-2]: process started with pid [186265]
+[INFO] [planner_server-3]: process started with pid [186267]
+[INFO] [behavior_server-4]: process started with pid [186269]
+[INFO] [bt_navigator-5]: process started with pid [186271]
+[INFO] [waypoint_follower-6]: process started with pid [186274]
+[INFO] [velocity_smoother-7]: process started with pid [186276]
+[INFO] [lifecycle_manager-8]: process started with pid [186278]
+[controller_server-1] [INFO]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-8] [INFO]: Creating
+[controller_server-1] [INFO]: Creating controller server
+[lifecycle_manager-8] [INFO]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-3] [INFO]: 
+[planner_server-3] 	planner_server lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-2] [INFO]: 
+[smoother_server-2] 	smoother_server lifecycle node launched. 
+[smoother_server-2] 	Waiting on external lifecycle transitions to activate
+[smoother_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-2] [INFO]: Creating smoother server
+[planner_server-3] [INFO]: Creating
+[waypoint_follower-6] [INFO]: 
+[waypoint_follower-6] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-6] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-6] [INFO]: Creating
+[behavior_server-4] [INFO]: 
+[behavior_server-4] 	behavior_server lifecycle node launched. 
+[behavior_server-4] 	Waiting on external lifecycle transitions to activate
+[behavior_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-5] [INFO]: 
+[bt_navigator-5] 	bt_navigator lifecycle node launched. 
+[bt_navigator-5] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-5] [INFO]: Creating
+[velocity_smoother-7] [INFO]: 
+[velocity_smoother-7] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-7] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO]: Creating Costmap
+[planner_server-3] [INFO]: 
+[planner_server-3] 	global_costmap lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO]: Creating Costmap
+[lifecycle_manager-8] [INFO]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-8] [INFO]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO]: Configuring controller interface
+[controller_server-1] [INFO]: getting goal checker plugins..
+[controller_server-1] [INFO]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO]: Configuring
+[controller_server-1] [INFO]: Using plugin "voxel_layer"
+[controller_server-1] [INFO]: Subscribed to Topics: scan
+[controller_server-1] [INFO]: Initialized plugin "voxel_layer"
+[controller_server-1] [INFO]: Using plugin "inflation_layer"
+[controller_server-1] [INFO]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-1] [INFO]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-8] [INFO]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-2] [INFO]: Configuring smoother server
+[smoother_server-2] [INFO]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-2] [INFO]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-8] [INFO]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-3] [INFO]: Configuring
+[planner_server-3] [INFO]: Configuring
+[planner_server-3] [INFO]: Using plugin "static_layer"
+[planner_server-3] [INFO]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-3] [INFO]: Initialized plugin "static_layer"
+[planner_server-3] [INFO]: Using plugin "obstacle_layer"
+[planner_server-3] [INFO]: Subscribed to Topics: scan
+[planner_server-3] [INFO]: Initialized plugin "obstacle_layer"
+[planner_server-3] [INFO]: Using plugin "inflation_layer"
+[planner_server-3] [INFO]: Initialized plugin "inflation_layer"
+[planner_server-3] [INFO]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-3] [INFO]: Configuring GridBased of type SmacPlanner2D
+[planner_server-3] [INFO]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.50, maximum iterations 1000000, max on approach iterations 1000, and not allowing unknown traversal.
+[planner_server-3] [INFO]: Planner Server has GridBased  planners available.
+[lifecycle_manager-8] [INFO]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-4] [INFO]: Configuring
+[behavior_server-4] [INFO]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-4] [INFO]: Configuring spin
+[behavior_server-4] [INFO]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-4] [INFO]: Configuring backup
+[behavior_server-4] [INFO]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-4] [INFO]: Configuring drive_on_heading
+[behavior_server-4] [INFO]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-4] [INFO]: Configuring assisted_teleop
+[behavior_server-4] [INFO]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-4] [INFO]: Configuring wait
+[lifecycle_manager-8] [INFO]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-5] [INFO]: Configuring
+[lifecycle_manager-8] [INFO]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-6] [INFO]: Configuring
+[waypoint_follower-6] [INFO]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-8] [INFO]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-7] [INFO]: Configuring velocity smoother
+[lifecycle_manager-8] [INFO]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO]: Activating
+[controller_server-1] [INFO]: Activating
+[controller_server-1] [INFO]: Checking transform
+[controller_server-1] [INFO]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [INFO]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [INFO]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [INFO]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [INFO]: start
+[controller_server-1] [INFO]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO]: Server controller_server connected with bond.
+[lifecycle_manager-8] [INFO]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-2] [INFO]: Activating
+[smoother_server-2] [INFO]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO]: Server smoother_server connected with bond.
+[lifecycle_manager-8] [INFO]: [34m[1mActivating planner_server[0m[0m
+[planner_server-3] [INFO]: Activating
+[planner_server-3] [INFO]: Activating
+[planner_server-3] [INFO]: Checking transform
+[planner_server-3] [INFO]: start
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 82 X 131 at 0.050000 m/pix
+[planner_server-3] [INFO]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-3] [INFO]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO]: Server planner_server connected with bond.
+[lifecycle_manager-8] [INFO]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-4] [INFO]: Activating
+[behavior_server-4] [INFO]: Activating spin
+[behavior_server-4] [INFO]: Activating backup
+[behavior_server-4] [INFO]: Activating drive_on_heading
+[behavior_server-4] [INFO]: Activating assisted_teleop
+[behavior_server-4] [INFO]: Activating wait
+[behavior_server-4] [INFO]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO]: Server behavior_server connected with bond.
+[lifecycle_manager-8] [INFO]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-5] [INFO]: Activating
+[bt_navigator-5] [INFO]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-8] [INFO]: Server bt_navigator connected with bond.
+[lifecycle_manager-8] [INFO]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-6] [INFO]: Activating
+[waypoint_follower-6] [INFO]: Creating bond (waypoint_follower) to lifecycle manager.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 2.202 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[lifecycle_manager-8] [INFO]: Server waypoint_follower connected with bond.
+[lifecycle_manager-8] [INFO]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-7] [INFO]: Activating
+[velocity_smoother-7] [INFO]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-8] [INFO]: Server velocity_smoother connected with bond.
+[lifecycle_manager-8] [INFO]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-8] [INFO]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 2.601 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 14.220 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 16.226 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 16.825 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 21.028 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-5] [INFO]: Begin navigating from current location (0.00, -0.00) to (0.50, -0.30)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 22.828 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 23.628 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 83 X 131 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 27.628 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 83 X 131 at 0.050000 m/pix
+[bt_navigator-5] [INFO]: Begin navigating from current location (0.49, -0.23) to (1.84, -0.52)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 31.229 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 33.829 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 84 X 131 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 105 X 131 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 38.029 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 38.029 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [ERROR]: Transform data too old when converting from map to odom
+[controller_server-1] [ERROR]: Data time: 39s 100000000ns, Transform time: 38s 29000000ns
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 41.447000 but the latest data is at time 41.429000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 41.429 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 41.583000 but the latest data is at time 41.429000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 41.821000 but the latest data is at time 41.429000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 41.991000 but the latest data is at time 41.429000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 0.5882 Hz
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [WARN]: GridBased: failed to create plan, no valid path found.
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (3.89, -1.12)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [WARN]: GridBased: failed to create plan, no valid path found.
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (3.94, -1.07)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 53.231 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-5] [INFO]: Begin navigating from current location (1.85, -0.62) to (2.59, -0.67)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 106 X 131 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 78.652 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [WARN]: GridBased: failed to create plan, no valid path found.
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (3.89, -1.02)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [WARN]: GridBased: failed to create plan, no valid path found.
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (3.84, -1.12)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-5] [INFO]: Begin navigating from current location (2.52, -0.72) to (2.99, -0.52)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[bt_navigator-5] [INFO]: Begin navigating from current location (2.94, -0.59) to (3.39, -0.42)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running spin
+[behavior_server-4] [INFO]: Turning 1.57 for spin behavior.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 134 X 131 at 0.050000 m/pix
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 92.456 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-4] [INFO]: spin completed successfully
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running wait
+[behavior_server-4] [INFO]: wait completed successfully
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running backup
+[behavior_server-4] [INFO]: DriveOnHeading: no acceleration or deceleration limits set
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 109.463 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 135 X 131 at 0.050000 m/pix
+[behavior_server-4] [INFO]: backup completed successfully
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 116.266 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [WARN]: GridBased: failed to create plan, no valid path found.
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (5.04, 0.58)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bt_navigator-5] [INFO]: Begin navigating from current location (3.43, -0.41) to (3.79, -0.07)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.1111 Hz
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [WARN]: GridBased: failed to create plan, no valid path found.
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (5.04, 0.63)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [WARN]: GridBased: failed to create plan, no valid path found.
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (5.09, 0.53)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-5] [INFO]: Begin navigating from current location (3.72, -0.09) to (4.04, -0.57)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 159 X 132 at 0.050000 m/pix
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 140.479 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 140.479 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bt_navigator-5] [INFO]: Begin navigating from current location (4.02, -0.51) to (5.64, 0.08)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 146.679 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 146.679 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 160 X 132 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 150.279 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 150.279 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 153.680 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 156.280 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-5] [INFO]: Begin navigating from current location (5.56, 0.04) to (4.84, 0.23)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 160.480 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 160.480 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 163.680 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[bt_navigator-5] [INFO]: Begin navigating from current location (4.92, 0.23) to (3.24, 1.38)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 182.484 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 182.484 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 185.087 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 185.087 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 197.692 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 197.692 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-5] [INFO]: Begin navigating from current location (3.32, 1.36) to (6.34, 2.93)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 216.314 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 216.514 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 228.345000 but the latest data is at time 228.325000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [INFO]: Reached the goal!
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 228.323 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[bt_navigator-5] [INFO]: Begin navigating from current location (6.25, 2.89) to (6.44, -2.47)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 233.524 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 248.949000 but the latest data is at time 248.927000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 248.927 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 249.085000 but the latest data is at time 248.927000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Reached the goal!
+[bt_navigator-5] [INFO]: Goal succeeded
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bt_navigator-5] [INFO]: Begin navigating from current location (6.45, -2.38) to (1.64, 1.03)
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-1] [INFO]: Passing new path to controller.
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [WARN]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 160 X 132 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 160 X 132 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 160 X 132 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Goal was canceled. Stopping the robot.
+[controller_server-1] [INFO]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO]: Goal canceled
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 279.397 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-5] [INFO]: Begin navigating from current location (2.09, 0.28) to (-0.47, -2.92)
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 160 X 133 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [ERROR]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 285.023000 but the latest data is at time 285.007000, when looking up transform from frame [odom] to frame [map]
+[controller_server-1] [WARN]: Unable to transform robot pose into global plan's frame
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 160 X 133 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: StaticLayer: Resizing costmap to 160 X 133 at 0.050000 m/pix
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 291.628 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 294.240 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 296.845 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 298.047 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-1] [INFO]: Passing new path to controller.
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [ERROR]: Controller patience exceeded
+[controller_server-1] [WARN]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-1] [WARN]: RegulatedPurePursuitController detected collision ahead!
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Goal was canceled. Stopping the robot.
+[controller_server-1] [INFO]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-4] [INFO]: Running spin
+[behavior_server-4] [INFO]: Turning 1.57 for spin behavior.
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-4] [WARN]: Collision Ahead - Exiting Spin
+[behavior_server-4] [WARN]: spin failed
+[behavior_server-4] [WARN]: [spin] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running wait
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 303.268 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 307.069 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-4] [INFO]: wait completed successfully
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running backup
+[behavior_server-4] [ERROR]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 308.313000 but the latest data is at time 306.987000, when looking up transform from frame [base_link] to frame [odom]
+[behavior_server-4] 
+[behavior_server-4] [ERROR]: Current footprint not available.
+[behavior_server-4] [WARN]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-4] [WARN]: backup failed
+[behavior_server-4] [WARN]: [backup] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running spin
+[behavior_server-4] [INFO]: Turning 1.57 for spin behavior.
+[controller_server-1] [INFO]: Message Filter dropping message: frame 'base_scan' at time 311.894 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 311.894 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-4] [WARN]: Collision Ahead - Exiting Spin
+[behavior_server-4] [WARN]: spin failed
+[behavior_server-4] [WARN]: [spin] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running wait
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 315.500 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-4] [INFO]: wait completed successfully
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running backup
+[behavior_server-4] [ERROR]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 317.901000 but the latest data is at time 315.500000, when looking up transform from frame [base_link] to frame [odom]
+[behavior_server-4] 
+[behavior_server-4] [ERROR]: Current footprint not available.
+[behavior_server-4] [WARN]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-4] [WARN]: backup failed
+[behavior_server-4] [WARN]: [backup] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [INFO]: Message Filter dropping message: frame 'base_scan' at time 318.107 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running spin
+[behavior_server-4] [INFO]: Turning 1.57 for spin behavior.
+[behavior_server-4] [WARN]: Collision Ahead - Exiting Spin
+[behavior_server-4] [WARN]: spin failed
+[behavior_server-4] [WARN]: [spin] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running wait
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-4] [INFO]: wait completed successfully
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-4] [INFO]: Running backup
+[behavior_server-4] [WARN]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-4] [WARN]: backup failed
+[behavior_server-4] [WARN]: [backup] [ActionServer] Aborting handle.
+[controller_server-1] [INFO]: Received request to clear entirely the local_costmap
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-3] [INFO]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [WARN]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-3] [WARN]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-3] [WARN]: Planning algorithm GridBased failed to generate a valid path to (-0.47, -2.92)
+[planner_server-3] [WARN]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-5] [WARN]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-5] [ERROR]: Goal failed
+[controller_server-1] [INFO]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[smoother_server-2] [INFO]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-2] [INFO]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[controller_server-1] [INFO]: Deactivating
+[controller_server-1] [INFO]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO]: Deactivating
+[bt_navigator-5] [INFO]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-5] [INFO]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-5] [INFO]: Deactivating
+[bt_navigator-5] [INFO]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-4] [INFO]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-4] [INFO]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-4] [INFO]: Deactivating
+[behavior_server-4] [INFO]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-3] [INFO]: signal_handler(SIGINT/SIGTERM)
+[planner_server-3] [INFO]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-3] [INFO]: Deactivating
+[planner_server-3] [INFO]: Deactivating
+[smoother_server-2] [INFO]: Deactivating
+[smoother_server-2] [INFO]: Destroying bond (smoother_server) to lifecycle manager.
+[waypoint_follower-6] [INFO]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-6] [INFO]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-6] [INFO]: Deactivating
+[waypoint_follower-6] [INFO]: Destroying bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-8] [INFO]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-8] [INFO]: [34m[1mTerminating bond timer...[0m[0m
+[velocity_smoother-7] [INFO]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-7] [INFO]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-7] [INFO]: Deactivating
+[velocity_smoother-7] [INFO]: Destroying bond (velocity_smoother) to lifecycle manager.
+[bt_navigator-5] [INFO]: Cleaning up
+[waypoint_follower-6] [INFO]: Cleaning up
+[controller_server-1] [INFO]: Destroying bond (controller_server) to lifecycle manager.
+[behavior_server-4] [INFO]: Cleaning up
+[smoother_server-2] [INFO]: Cleaning up
+[velocity_smoother-7] [INFO]: Cleaning up
+[velocity_smoother-7] [INFO]: Destroying bond (velocity_smoother) to lifecycle manager.
+[controller_server-1] [INFO]: Cleaning up
+[controller_server-1] [INFO]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO]: Cleaning up
+[velocity_smoother-7] [INFO]: Destroying
+[behavior_server-4] [INFO]: Destroying bond (behavior_server) to lifecycle manager.
+[waypoint_follower-6] [INFO]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-6] [INFO]: Destroying
+[smoother_server-2] [INFO]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-2] [INFO]: Destroying
+[controller_server-1] [INFO]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO]: Destroying
+[behavior_server-4] [INFO]: Destroying
+[INFO] [waypoint_follower-6]: process has finished cleanly [pid 186274]
+[lifecycle_manager-8] [INFO]: Destroying lifecycle_manager_navigation
+[INFO] [velocity_smoother-7]: process has finished cleanly [pid 186276]
+[controller_server-1] [INFO]: Destroying
+[bt_navigator-5] [INFO]: Completed Cleaning up
+[bt_navigator-5] [INFO]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [smoother_server-2]: process has finished cleanly [pid 186265]
+[bt_navigator-5] [INFO]: Destroying
+[INFO] [lifecycle_manager-8]: process has finished cleanly [pid 186278]
+[INFO] [behavior_server-4]: process has finished cleanly [pid 186269]
+[INFO] [controller_server-1]: process has finished cleanly [pid 186263]
+[INFO] [bt_navigator-5]: process has finished cleanly [pid 186271]
+[planner_server-3] [INFO]: Deactivating plugin GridBased of type SmacPlanner2D
+[planner_server-3] [INFO]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO]: Cleaning up
+[planner_server-3] [INFO]: Cleaning up
+[planner_server-3] [INFO]: Cleaning up plugin GridBased of type SmacPlanner2D
+[planner_server-3] [INFO]: Destroying plugin GridBased of type SmacPlanner2D
+[planner_server-3] [INFO]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO]: Destroying
+[planner_server-3] [INFO]: Destroying
+[INFO] [planner_server-3]: process has finished cleanly [pid 186267]

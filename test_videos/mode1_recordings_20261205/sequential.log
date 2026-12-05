@@ -1,0 +1,18 @@
+2026-12-05T20:11:45+09:00 Starting map_1 direct retry, loop_closing=true
+map_1: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_1_1796469106)
+PASS map_1_1796469106: 91.16%, 14.077 m
+2026-12-05T20:17:45+09:00 Starting different_room_sizes direct retry, loop_closing=false
+different_room_sizes: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/different_room_sizes_1796469465)
+PASS different_room_sizes_1796469465: 91.78%, 10.981 m
+2026-12-05T20:19:42+09:00 Starting two_passages direct retry, loop_closing=false
+two_passages: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/two_passages_1796469582)
+PASS two_passages_1796469582: 93.66%, 10.400 m
+2026-12-05T20:23:25+09:00 Starting map_4 direct retry, loop_closing=false
+map_4: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_4_1796469805)
+PASS map_4_1796469805: 92.87%, 13.929 m
+2026-12-05T20:26:03+09:00 Starting map_2 direct retry, loop_closing=true
+map_2: Exploration sim-time limit reached (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_2_1796469963)
+FAIL /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_2_1796469963: [Errno 2] No such file or directory: '/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_2_1796469963/mission.json'
+2026-12-05T20:32:29+09:00 Starting map_3 direct retry, loop_closing=false
+map_3: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_3_1796470349)
+PASS map_3_1796470349: 93.83%, 13.427 m

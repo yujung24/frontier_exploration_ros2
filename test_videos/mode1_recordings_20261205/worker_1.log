@@ -1,0 +1,7 @@
+2026-12-05T19:43:24+09:00 Starting map_1 loop_closing=true
+SLAM or Gazebo camera readiness timeout
+2026-12-05T19:45:16+09:00 Starting different_room_sizes loop_closing=false
+2026-12-05T19:45:59+09:00 Starting two_passages loop_closing=false
+two_passages: Wall-time limit reached (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/two_passages)
+FAIL /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/two_passages: [Errno 2] No such file or directory: '/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/two_passages/mission.json'
+2026-12-05T20:01:46+09:00 Starting map_4 loop_closing=false

@@ -1,0 +1,12 @@
+{
+  "reason": "target_reached",
+  "target_coverage": 0.9,
+  "coverage": 0.9177740863787376,
+  "explored_cells": 17680,
+  "total_cells": 19264,
+  "initial_explored_cells": 1003,
+  "net_observed_free_area_m2": 41.69250000000001,
+  "elapsed_since_first_map_sim_s": 195.9,
+  "first_reached_at_ros_seconds": 196.6,
+  "wall_time": "2026-12-03T13:59:08.653031+00:00"
+}

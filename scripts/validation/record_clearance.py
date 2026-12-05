@@ -43,7 +43,9 @@ class Recorder(Node):
         height, width = self.clearance.shape
         if 0 <= x < width and 0 <= y < height:
             stamp = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
-            self.writer.writerow([stamp, point.x, point.y, self.clearance[y, x] - .10])
+            q = msg.pose.pose.orientation
+            yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y**2 + q.z**2))
+            self.writer.writerow([stamp, point.x, point.y, self.clearance[y, x] - .10, yaw])
 
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -52,7 +54,7 @@ args, ros_args = parser.parse_known_args()
 rclpy.init(args=ros_args)
 with open("clearance_trace.csv", "w", buffering=1, newline="") as stream:
     writer = csv.writer(stream)
-    writer.writerow(["sim_s", "odom_x_m", "odom_y_m", "clearance_m"])
+    writer.writerow(["sim_s", "odom_x_m", "odom_y_m", "clearance_m", "yaw_rad"])
     node = Recorder(args.reference, writer)
     try:
         rclpy.spin(node)

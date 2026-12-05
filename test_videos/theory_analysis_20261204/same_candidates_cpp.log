@@ -1,0 +1,12 @@
+Safety A 6.050000 3.050000 1 2.000000 0.451687 2.451687
+Safety B 4.050000 5.250000 1 2.200000 0.000000 2.200000
+Safety C 1.450000 3.050000 1 2.600000 0.000000 2.600000
+Safety winner 4.050000 5.250000
+Observation candidate A
+Observation viewpoint (5.650000, 3.050000), predicted_unknown_area_m2=0.240000, score=-1.063200
+Observation candidate B
+Observation viewpoint (4.050000, 4.850000), predicted_unknown_area_m2=0.500000, score=-0.560000
+Observation candidate C
+Observation viewpoint (1.732843, 2.767157), predicted_unknown_area_m2=4.080000, score=0.371858
+Observation winner
+Observation viewpoint (1.732843, 2.767157), predicted_unknown_area_m2=4.080000, score=0.371858

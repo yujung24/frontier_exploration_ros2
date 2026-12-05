@@ -1,0 +1,12 @@
+2026-12-05T19:43:15+09:00 Starting map_2 loop_closing=true
+map_2: Wall-time limit reached (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_2)
+FAIL /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_2: [Errno 2] No such file or directory: '/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_2/mission.json'
+2026-12-05T19:58:47+09:00 Starting mixed_rooms loop_closing=false
+mixed_rooms: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/mixed_rooms)
+PASS mixed_rooms: 93.77%, 9.508 m
+2026-12-05T20:03:10+09:00 Starting map_3 loop_closing=false
+map_3: Exploration sim-time limit reached (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_3)
+FAIL /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_3: [Errno 2] No such file or directory: '/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/map_3/mission.json'
+2026-12-05T20:09:34+09:00 Starting turning_corridors loop_closing=false
+turning_corridors: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/mode1_recordings_20261205/trials/safety/turning_corridors)
+PASS turning_corridors: 93.59%, 9.448 m

@@ -351,3 +351,11 @@ map_2를 (9.58, 3.98) 목적지로 재실행해 90.85% 탐색, 좌하단 시작�
 고정 코너 모드 1 실험은 8개 맵 각각에 대해 성공한 실행과 영상을 확보했다. 이전 중간 기록의 map_2/map_4 미검증 항목은 해소됐다. 통합 색인은 test_videos/global_planning/verified_runs.csv, 글로벌 경로 전용 영상 8개는 같은 폴더의 <world>_global_planning.mp4이다. 마지막 프레임 부근에서 지도 위 분홍 경로를 8개 모두 확인했다. 각 행은 개별 성공 실행이며 최초 6개, map_4, map_2의 SLAM/주행 설정 이력이 다르다. 최종 설정 하나로 8맵 반복 성능이나 세 모드 간 우열을 검증한 데이터로 사용하지 않는다.
 
 재실행: 프로젝트 루트에서 scripts/validation/README.md의 Release 빌드 명령 후 bash scripts/run_mode1_validation.bash map_2 map_4. 검증된 기존 영상 보기: ffplay -autoexit test_videos/global_planning/map_2_global_planning.mp4. 새 실행은 기존 결과를 보존하며 런처가 출력하는 디렉터리에 저장한다.
+
+## 발표 비교 배치
+
+- 비교 소스는 `method1`의 `4463463`이다. 세 모드 선택 정책을 유지하고 실험 스크립트에 Gazebo 상부 카메라, 물리 업데이트 목표 2000, odom yaw와 장애물 여유 기록을 추가했다.
+- 결과는 `test_videos/presentation_20261203/`에 보존한다. 공통 파라미터는 `shared.yaml`이며 세 모드 모두 같은 월드, 초기 자세, Nav2, 루프 폐쇄 비활성 조건으로 실행한다. `trials/worker_*.log`로 각 작업 진행을 확인한다.
+- `figures/`에 안전성·가상 LiDAR·헤딩의 두 후보 비교 그림과 실제 Gazebo 관측 목표 전후의 SLAM 지도 비교를 만들었다. `metrics.csv`, `attempts.md`, `coverage_curves.png`는 종료한 시도부터 갱신한다.
+- 최초 3개 병렬 준비 실패는 `matrix/`에 따로 보존했다. Gazebo 카메라 렌더링 스레드를 제한하고 시작 시차를 둔 비교는 `trials/`를 사용한다. 동일한 요청 업데이트율이어도 실제 배율은 실행 부하에 따라 달라지므로 비교 지표는 시뮬레이션 시간으로 산출한다.
+- 본 비교 24건이 종료됐다. 16건이 90%에 도달했고 15건이 최종 주행을 완료했다. 8개 맵 모두에 실제 Gazebo 영상 및 최소 한 건의 최종 글로벌 경로 영상이 있다. map_2의 Safety는 루프 폐쇄 활성 조건의 별도 재시험에서도 완료했다. 발표에 사용할 점수식·대표 그림·영상 링크와 25건의 지표는 결과 폴더 README, `metrics.csv`, `supplemental_map_2.csv`에 정리했다.

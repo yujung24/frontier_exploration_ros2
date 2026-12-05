@@ -1,0 +1,33 @@
+Starting >>> frontier_exploration_ros2
+Finished <<< frontier_exploration_ros2 [0.52s]
+
+Summary: 1 package finished [0.79s]
+Internal ctest changing into directory: /tmp/frontier-theory-build/frontier_exploration_ros2
+Test project /tmp/frontier-theory-build/frontier_exploration_ros2
+    Start 1: test_frontier_snapshot_and_search
+1/7 Test #1: test_frontier_snapshot_and_search ...   Passed    0.06 sec
+    Start 2: test_preemption_flow
+2/7 Test #2: test_preemption_flow ................   Passed    0.06 sec
+    Start 3: test_qos_utils
+3/7 Test #3: test_qos_utils ......................   Passed    0.06 sec
+    Start 4: test_frontier_suppression
+4/7 Test #4: test_frontier_suppression ...........   Passed    0.05 sec
+    Start 5: test_decision_map_and_mrtsp
+5/7 Test #5: test_decision_map_and_mrtsp .........   Passed    0.07 sec
+    Start 6: test_mrtsp_solver
+6/7 Test #6: test_mrtsp_solver ...................   Passed    0.05 sec
+    Start 7: test_control_service_and_idle
+7/7 Test #7: test_control_service_and_idle .......   Passed    0.61 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+gtest    =   0.95 sec*proc (7 tests)
+
+Total Test time (real) =   0.95 sec
+mixed_rooms: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/theory_analysis_20261204/trials/safety/mixed_rooms)
+PASS mixed_rooms: 92.66%, 9.568 m
+mixed_rooms: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/theory_analysis_20261204/trials/observation/mixed_rooms)
+PASS mixed_rooms: 91.88%, 9.685 m
+mixed_rooms: Mission result recorded (/home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/theory_analysis_20261204/trials/travel_time/mixed_rooms)
+PASS mixed_rooms: 93.01%, 9.677 m

@@ -1,0 +1,1259 @@
+[INFO] [launch]: All log files can be found below /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/trials/travel_time/map_2/roslogs/2026-12-03-23-21-25-219694-yujung-ubuntu-224469
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [frontier_explorer-1]: process started with pid [224503]
+[INFO] [travel_time_selector.py-2]: process started with pid [224505]
+[INFO] [mission_manager.py-3]: process started with pid [224507]
+[frontier_explorer-1] [INFO]: Control service ready: '/control_exploration'
+[frontier_explorer-1] [INFO]: Frontier explorer initialized with selection_mode=travel_time, autostart=true, control_service_enabled=true, map '/map', global costmap '/global_costmap/costmap', local costmap '/local_costmap/costmap', frontier action 'navigate_to_pose'
+[frontier_explorer-1] [INFO]: Decision-map config: optimization=false, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=99, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.35, debug_outputs=disabled
+[frontier_explorer-1] [INFO]: MRTSP config: solver='dp', dp_candidate_limit=12, dp_planning_horizon=8, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[frontier_explorer-1] [INFO]: Using post-goal settle config: enabled=false, post_goal_min_settle=1.50s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=return_to_start
+[frontier_explorer-1] [INFO]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[frontier_explorer-1] [INFO]: Completion event enabled: topic='exploration_complete'
+[frontier_explorer-1] [INFO]: Frontier suppression enabled: threshold=1, base=0.50m, expansion=0.25m, timeout=45.00s, no_progress_timeout=60.00s, startup_grace=15.00s, max_attempts=256, max_regions=64
+[frontier_explorer-1] [WARN]: Startup /map timing samples were unstable; using configured map_processing_rate_hz=1.00 Hz
+[travel_time_selector.py-2] [INFO]: Travel-time selector active: use_sim_time=True, strategy=C, planner=GridBased, selection_mode=travel_time
+[frontier_explorer-1] [INFO]: Recorded exploration start pose: (0.00, -0.00)
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=1 filtered=1 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 1 Frontier candidates to /frontier_list
+[mission_manager.py-3] [WARN]: Start pose TF not ready: "map" passed to lookupTransform argument target_frame does not exist. 
+[mission_manager.py-3] [INFO]: Mission Manager ready; state=EXPLORING, global_plan_start={'x': -0.72, 'y': -4.32, 'z': 0.0}, final={'x': 9.58, 'y': 3.98, 'z': 0.0}
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=1
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: /map unavailable
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: map -> base_footprint TF unavailable: Lookup would require extrapolation into the past.  Requested time 23.733000 but the earliest data is at time 23.881000, when looking up transform from frame [base_footprint] to frame [map]
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (-0.50, -0.35), estimated_cost=12.94s, estimated_turn_rad=6.28, arrival_yaw_rad=3.14
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=1 filtered=1 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 1 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=1 filtered=1 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 1 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=1 filtered=1 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 1 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=1 filtered=1 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 1 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=1
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=2
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=2
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.54, -1.30), estimated_cost=7.88s, estimated_turn_rad=2.36, arrival_yaw_rad=-0.79
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Frontier suppression startup grace period elapsed; suppression is now active
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=2 filtered=2 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 2 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=2
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (1.34, -1.56), estimated_cost=13.45s, estimated_turn_rad=0.96, arrival_yaw_rad=-0.42
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=3 filtered=3 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 3 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=3
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=3 filtered=3 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 3 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=3
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (1.34, -1.86), estimated_cost=7.25s, estimated_turn_rad=2.95, arrival_yaw_rad=-1.57
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=13
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (1.19, -1.30), estimated_cost=12.72s, estimated_turn_rad=7.00, arrival_yaw_rad=0.79
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.84, -0.95), estimated_cost=7.85s, estimated_turn_rad=3.50, arrival_yaw_rad=2.36
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (-0.26, 0.80), estimated_cost=24.49s, estimated_turn_rad=0.85, arrival_yaw_rad=1.57
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (-0.21, 1.50), estimated_cost=3.55s, estimated_turn_rad=0.41, arrival_yaw_rad=1.57
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (-0.01, 2.10), estimated_cost=10.34s, estimated_turn_rad=0.54, arrival_yaw_rad=1.18
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.44, 2.50), estimated_cost=6.76s, estimated_turn_rad=2.12, arrival_yaw_rad=0.79
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: initial velocity exceeds a modeled speed limit
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.54, 2.00), estimated_cost=10.18s, estimated_turn_rad=5.09, arrival_yaw_rad=-0.79
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.39, 1.35), estimated_cost=10.87s, estimated_turn_rad=0.81, arrival_yaw_rad=-1.87
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.69, 1.15), estimated_cost=7.24s, estimated_turn_rad=2.93, arrival_yaw_rad=0.00
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.44, 0.85), estimated_cost=11.19s, estimated_turn_rad=5.89, arrival_yaw_rad=-2.36
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.54, 0.25), estimated_cost=10.63s, estimated_turn_rad=0.78, arrival_yaw_rad=-1.37
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (0.79, 0.05), estimated_cost=4.51s, estimated_turn_rad=1.64, arrival_yaw_rad=0.00
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (2.39, -3.45), estimated_cost=34.30s, estimated_turn_rad=2.45, arrival_yaw_rad=-0.98
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (3.72, -3.81), estimated_cost=18.24s, estimated_turn_rad=1.40, arrival_yaw_rad=-0.42
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=4 filtered=4 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 4 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=4
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (4.32, -3.97), estimated_cost=10.34s, estimated_turn_rad=0.34, arrival_yaw_rad=-0.35
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (4.72, -4.07), estimated_cost=7.46s, estimated_turn_rad=2.52, arrival_yaw_rad=-0.79
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (5.47, -3.47), estimated_cost=15.23s, estimated_turn_rad=1.94, arrival_yaw_rad=0.44
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (6.52, -4.12), estimated_cost=17.81s, estimated_turn_rad=1.34, arrival_yaw_rad=-0.43
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (6.47, -3.07), estimated_cost=14.45s, estimated_turn_rad=2.17, arrival_yaw_rad=1.44
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=11
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (6.62, -2.53), estimated_cost=17.39s, estimated_turn_rad=3.34, arrival_yaw_rad=-2.81
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: Odometry has lateral or out-of-plane motion
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: reverse longitudinal speed is unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (6.77, -0.88), estimated_cost=25.78s, estimated_turn_rad=3.23, arrival_yaw_rad=1.57
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=13
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=11 filtered=11 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 11 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=11
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=10 filtered=10 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 10 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=10
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=10 filtered=10 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 10 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (8.12, -0.18), estimated_cost=15.50s, estimated_turn_rad=1.05, arrival_yaw_rad=0.42
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (9.07, 0.97), estimated_cost=21.28s, estimated_turn_rad=1.08, arrival_yaw_rad=0.53
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=9
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (9.32, 2.12), estimated_cost=18.66s, estimated_turn_rad=1.46, arrival_yaw_rad=1.19
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (8.17, 2.67), estimated_cost=9.58s, estimated_turn_rad=1.74, arrival_yaw_rad=2.71
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=6 filtered=6 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 6 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=6
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=8 filtered=8 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 8 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=8
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (7.52, 3.72), estimated_cost=18.58s, estimated_turn_rad=0.89, arrival_yaw_rad=1.93
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=9
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=10 filtered=10 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 10 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=10
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=13
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=13 filtered=13 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 13 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=12
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=12 filtered=12 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 12 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=9
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (7.72, 1.07), estimated_cost=20.20s, estimated_turn_rad=3.23, arrival_yaw_rad=-1.09
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=9 filtered=9 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 9 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=7 filtered=7 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 7 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=7
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time received /frontier_list candidates=5
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [WARN]: Travel-time selector waiting: simultaneous forward motion and yaw rate are unsupported
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[travel_time_selector.py-2] [INFO]: Travel-time selected goal: (8.87, -3.78), estimated_cost=71.23s, estimated_turn_rad=9.95, arrival_yaw_rad=-0.93
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: Travel-time snapshot: extracted=5 filtered=5 min_goal_distance=0.350000
+[frontier_explorer-1] [INFO]: Travel-time mode publishing 5 Frontier candidates to /frontier_list
+[frontier_explorer-1] [INFO]: signal_handler(SIGINT/SIGTERM)
+[INFO] [frontier_explorer-1]: process has finished cleanly [pid 224503]
+[mission_manager.py-3] Traceback (most recent call last):
+[mission_manager.py-3]   File "/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/mission_manager.py", line 674, in <module>
+[mission_manager.py-3]     main()
+[mission_manager.py-3]   File "/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/mission_manager.py", line 665, in main
+[mission_manager.py-3]     rclpy.spin(node)
+[mission_manager.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[travel_time_selector.py-2] Traceback (most recent call last):
+[travel_time_selector.py-2]   File "/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/travel_time_selector.py", line 361, in <module>
+[travel_time_selector.py-2]     main()
+[travel_time_selector.py-2]   File "/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/travel_time_selector.py", line 352, in main
+[travel_time_selector.py-2]     rclpy.spin(node)
+[travel_time_selector.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[travel_time_selector.py-2]     executor.spin_once()
+[travel_time_selector.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[travel_time_selector.py-2]     self._spin_once_impl(timeout_sec)
+[travel_time_selector.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[mission_manager.py-3]     executor.spin_once()
+[mission_manager.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 776, in spin_once
+[mission_manager.py-3]     self._spin_once_impl(timeout_sec)
+[mission_manager.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 765, in _spin_once_impl
+[mission_manager.py-3]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[mission_manager.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[mission_manager.py-3]     return next(self._cb_iter)
+[mission_manager.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 649, in _wait_for_ready_callbacks
+[mission_manager.py-3]     raise ExternalShutdownException()
+[mission_manager.py-3] rclpy.executors.ExternalShutdownException
+[travel_time_selector.py-2]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[travel_time_selector.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 748, in wait_for_ready_callbacks
+[travel_time_selector.py-2]     return next(self._cb_iter)
+[travel_time_selector.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 649, in _wait_for_ready_callbacks
+[travel_time_selector.py-2]     raise ExternalShutdownException()
+[travel_time_selector.py-2] rclpy.executors.ExternalShutdownException
+[ERROR] [mission_manager.py-3]: process has died [pid 224507, exit code 1, cmd '/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/mission_manager.py --ros-args --log-level info --ros-args -r __node:=mission_manager -r __ns:=/ --params-file /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/shared.yaml --params-file /tmp/launch_params_z546bu_w'].
+[ERROR] [travel_time_selector.py-2]: process has died [pid 224505, exit code 1, cmd '/tmp/frontier-integration-install/frontier_exploration_ros2/lib/frontier_exploration_ros2/travel_time_selector.py --ros-args --log-level info --ros-args -r __node:=travel_time_selector -r __ns:=/ --params-file /home/yujung/colcon_ws/src/frontier_exploration_ros2/test_videos/presentation_20261203/shared.yaml --params-file /tmp/launch_params_errqr4z6'].
